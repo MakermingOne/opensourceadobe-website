@@ -20,6 +20,16 @@ function video(input: VideoInput): LearningResource {
 }
 
 export const recentLearningResources: LearningResource[] = [
+ {
+  id: 'solidcraft-enclosure', app: 'SolidCraft', tool: 'SolidCraft', kind: 'article',
+  title: 'Resize a parametric enclosure in SolidCraft', author: 'OpenSourceAdobe',
+  url: '/tutorials/solidcraft-parametric-enclosure/', publishedAt: '2026-11-29',
+  format: 'text', source: 'OpenSourceAdobe', tier: 'tutorial', official: false,
+  topics: ['Getting started', '2D & 3D'], systems: ['macOS'], language: 'English',
+  summary: 'Download an open-top case, lengthen it by 12 mm and export the new size to STEP and STL.',
+  versionNote: 'Tested with SolidCraft CLI 0.51.2 on macOS.',
+  keyTakeaway: 'Compare the cavity dimensions before and after changing the length.',
+ },
  video({
   id: 'photocraft-record-actions-john', youtubeId: 'awN_PveDALI', tool: 'PhotoCraft',
   title: 'PhotoCraft 0.20.1 Update: Automate Photo Editing Like in Photoshop (Actions Tutorial)',

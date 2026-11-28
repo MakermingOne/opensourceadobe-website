@@ -39,7 +39,7 @@
       const params = new URLSearchParams(base.search);
       for (const [key, value] of new URLSearchParams(line)) params.set(key, value);
       safe(params);
-      if (!['page_view', 'contact_email_click', 'scroll', 'user_engagement'].includes(params.get('en'))) continue;
+      if (!['page_view', 'contact_email_click', 'tutorial_source_download', 'scroll', 'user_engagement'].includes(params.get('en'))) continue;
       if (params.get('en') === 'page_view') {
         const path = params.get('dl');
         if (path === lastSentPage) continue;

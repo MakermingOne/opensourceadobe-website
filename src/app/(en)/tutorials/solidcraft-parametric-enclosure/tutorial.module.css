@@ -1,0 +1,8 @@
+.lesson figure { margin: 0 0 3rem; }
+.lesson img { width: 100%; height: auto; }
+.lesson figcaption, .lesson caption { color: var(--muted); font-size: .9rem; text-align: left; }
+.lesson p + p { margin-top: 1rem; }
+.lesson pre { padding: 1rem; margin-block: 1.25rem; background: var(--invert-bg); color: var(--invert-fg); overflow-x: auto; font-size: .875rem; }
+.lesson table { width: 100%; border-collapse: collapse; margin-block: 1.5rem; font-variant-numeric: tabular-nums; }
+.lesson th, .lesson td { text-align: left; padding: .5em; border-bottom: 1px solid var(--line-strong); }
+.lesson a { text-decoration: underline; text-underline-offset: .15em; }

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { filterLearningResources, learningResources, learningType, sortLearningResources, type LearningResource, type LearningFilters } from '@/content/learning-resources';
 
-const tools=['ArtCraft suite','PhotoCraft','VectorCraft','FilmCraft','LightCraft','EffectCraft','FigCraft','ArtCraft AI studio'];
+const tools=['ArtCraft suite','PhotoCraft','VectorCraft','FilmCraft','LightCraft','EffectCraft','FigCraft','SolidCraft','ArtCraft AI studio'];
 const topics=['Getting started','Installation','Selections & masks','Automation & actions','Adobe file migration','Vector drawing','Video editing','Motion graphics','Photo import & RAW','Self-hosting','2D & 3D','Workflow demos','Reviews & context','Troubleshooting','Documentation'];
 const sources=[...new Set(learningResources.map(r=>r.source))];
 
@@ -32,7 +32,7 @@ function VideoCard({item}:{item:LearningResource}) {
  </article>;
 }
 function ReadingRow({item}:{item:LearningResource}) {
- return <article className="learning-reading" id={item.id}><div className="learning-reading__source"><span>{item.source}</span><small>{learningType(item)}</small></div><div><p className="learning-tool">{item.tool}</p><h3><a href={item.url} target="_blank" rel="noreferrer">{item.title} ↗</a></h3><Credit item={item}/><p className="learning-preview">{item.summary}</p><Notes item={item}/></div></article>;
+ return <article className="learning-reading" id={item.id}><div className="learning-reading__source"><span>{item.source}</span><small>{learningType(item)}</small></div><div><p className="learning-tool">{item.tool}</p><h3><a href={item.url} target={item.url.startsWith("/") ? undefined : "_blank"} rel="noreferrer">{item.title} {item.url.startsWith("/") ? "→" : "↗"}</a></h3><Credit item={item}/><p className="learning-preview">{item.summary}</p><Notes item={item}/></div></article>;
 }
 
 export function LearningLibrary() {

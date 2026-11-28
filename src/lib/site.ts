@@ -20,6 +20,7 @@ export const publishedRoutes = [
   "/vs/photopea-vs-photoshop/",
   "/download/",
   "/tutorials/",
+  "/tutorials/solidcraft-parametric-enclosure/",
   "/faq/",
   "/artcraft/",
   "/artcraft/pricing/",

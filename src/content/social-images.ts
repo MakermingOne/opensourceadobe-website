@@ -8,6 +8,7 @@ export const socialImages: Record<string, string> = {
   "/vs/photopea-vs-photoshop/": "photoshop-alternatives",
   "/download/": "artcraft-download",
   "/tutorials/": "artcraft-tutorials",
+  "/tutorials/solidcraft-parametric-enclosure/": "solidcraft-enclosure",
   "/faq/": "artcraft-faq",
   "/brandon-thomas/": "brandon-thomas-artcraft",
   "/about/": "artcraft-about",

@@ -8,7 +8,7 @@ export type ExternalResourceKind = "youtube" | "reddit" | "hn" | "article" | "of
 export interface ExternalResource {
   id: string;
   kind: ExternalResourceKind;
-  app: "ArtCraft AI studio" | "PhotoCraft" | "VectorCraft" | "FilmCraft" | "LightCraft" | "EffectCraft" | "ArtCraft suite";
+  app: "SolidCraft" | "ArtCraft AI studio" | "PhotoCraft" | "VectorCraft" | "FilmCraft" | "LightCraft" | "EffectCraft" | "ArtCraft suite";
   title: string;
   author: string;
   authorDetail?: string;

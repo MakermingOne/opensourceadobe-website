@@ -7,7 +7,7 @@ for(const width of [320,390,1280]) test(`learning library separates media and fi
  await page.goto('/tutorials/',{waitUntil:'domcontentloaded'});
  await expect(page.locator('.learning-video')).toHaveCount(20);
  await expect(page.locator('.learning-feature')).toHaveCount(0);
- await expect(page.locator('.learning-reading')).toHaveCount(12);
+ await expect(page.locator('.learning-reading')).toHaveCount(13);
  await expect(page.locator('#official-studio-2d-basics')).toContainText('Official');
  await expect(page.locator('#community-craftapps-windows-benja')).toContainText('Community');
  await expect(page.locator('#community-craftapps-windows-benja')).toContainText('Benja Review');
@@ -43,7 +43,7 @@ test('all learning resources and original links remain readable without JavaScri
   await page.goto(`${baseURL}/tutorials/`,{waitUntil:'domcontentloaded'});
   await expect(page.locator('.learning-filters')).toBeHidden();
   await expect(page.locator('.learning-video')).toHaveCount(20);
-  await expect(page.locator('.learning-reading')).toHaveCount(12);
+  await expect(page.locator('.learning-reading')).toHaveCount(13);
   await expect(page.locator('a[href*="ai-history-1955"]')).toHaveCount(0);
   const card=page.locator('#community-craftapps-windows-benja');
   await card.locator('.learning-notes summary').click();

@@ -77,7 +77,7 @@ export default function TutorialsPage() {
         <header className="page-intro">
           <Eyebrow>Watch · Explore · Read</Eyebrow>
           <h1>Start with the task <span>you want to complete.</span></h1>
-          <p className="lede">Learn a specific task: make a thumbnail, refine a mask, import an Illustrator file, cut a video or animate a title. Browse recent lessons by tool, language and platform.</p>
+          <p className="lede">Learn a specific task: make a thumbnail, refine a mask, import an Illustrator file, cut a video or <Link href="/tutorials/solidcraft-parametric-enclosure/">resize a SolidCraft enclosure</Link>. Browse recent lessons by tool, language and platform.</p>
           <p className="updated">Last updated: <PageUpdated path="/tutorials/" /></p>
         </header>
 

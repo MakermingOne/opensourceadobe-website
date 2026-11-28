@@ -8,7 +8,7 @@ it('preserves every source once and distinguishes media formats and provenance',
  for(const item of [...externalResources,...priorityTutorials]) expect(learningResources.some(r=>r.id===item.id && r.url===item.url)).toBe(true);
  expect(learningResources.filter(r=>r.format==='video')).toHaveLength(21);
  expect(learningResources.filter(r=>r.format==='image')).toHaveLength(0);
- expect(learningResources.filter(r=>r.format==='text')).toHaveLength(11);
+ expect(learningResources.filter(r=>r.format==='text')).toHaveLength(12);
  expect(learningResources.find(r=>r.id==='official-studio-2d-basics')?.tool).toBe('ArtCraft AI studio');
 });
 it('combines tool, topic, source and verified operating-system filters',()=>{
@@ -26,7 +26,7 @@ it('keeps recent lessons, language filters and comparisons distinct',()=>{
  expect(learningType(comparison)).toBe('Reviews & comparisons');
  expect(filterLearningResources({tool:'EffectCraft',type:'Step-by-step'}).length).toBeGreaterThanOrEqual(2);
  const latest=sortLearningResources(learningResources,'newest');
- expect(latest[0].id).toBe('vectorcraft-ai-import-john');
+ expect(latest[0].id).toBe('solidcraft-enclosure');
  const byLesson=sortLearningResources(learningResources,'lessons');
  expect(byLesson[0].tier).toBe('tutorial');
  expect(learningResources.find(r=>r.id==='artcraft-agent-guide-github')?.publishedAt).toBeUndefined();
