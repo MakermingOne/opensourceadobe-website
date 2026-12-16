@@ -1,3 +1,4 @@
+import { UpdateBanner } from "@/components/update-banner";
 import { PageUpdated } from "@/components/page-updated";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -18,5 +19,6 @@ export default function UpdatesPage() {
     <UpdateTimeline />
     <aside className="safety-note"><h2>How to read these updates</h2><p>“Official release” means changes listed by the project, not independently tested fixes. “Project announcement” records new listings or plans. “Documentation update” summarizes the limits described when we checked. “Community report” identifies an attributed Reddit discussion or user experience, not an official announcement or verified test. We keep one dated record every day, including days without a new news item. Follow-ups retain the original release date. Website maintenance is excluded.</p><p><Link href="/about/">Read our research approach →</Link> · <Link href="/contact/">Send a correction →</Link></p></aside>
     <section className="editorial-source"><div><h2>Sources</h2><p>Every entry links to its original source. Full source lists and dates are included in the <Link href={updatePath(latestUpdateDate)}>latest daily brief</Link>.</p></div></section>
+    <UpdateBanner />
   </div>;
 }
