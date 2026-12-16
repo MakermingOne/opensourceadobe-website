@@ -73,6 +73,12 @@ export default function SolidCraftEnclosure() {
         </section>
       </div>
 
+      <section className="content-section">
+        <h2>Size a removable lid for the 72 mm case</h2>
+        <p>Make a separate 72 × 40 × 2 mm plate. The opening is 68 × 36 mm. For a locating lip, start with 0.25 mm clearance per side. Subtract twice that gap from each opening dimension to get a 67.5 × 35.5 mm rectangle. Centre it on the underside and extend it 1 mm towards the cavity.</p>
+        <p>For a parametric fit, use caseLength − 2 × wall − 2 × gap for the lip length and repeat with caseWidth. Check clearance above the board and print a short corner sample first. The lid is a design exercise. The downloadable model contains the tray only.</p>
+        <p>Looking for Forma or Sculta with Blender? <a href="https://github.com/wrong-nebula/sculta">Sculta</a> is a separate modelling engine with a command line and MCP server. Keep the SolidCraft source for dimension changes and compare exported geometry before moving between tools.</p>
+      </section>
       <SourceList sources={[
         { id: "solidcraft-release", type: "official-repository", title: "SolidCraft 0.51.2 release and CLI downloads", url: release, accessedAt },
         { id: "solidcraft-parameters", type: "official-page", title: "SolidCraft guide to parameters and expressions", url: "https://docs.solidcraft.io/guide/parameters.html", accessedAt },

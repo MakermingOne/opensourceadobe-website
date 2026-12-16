@@ -5,7 +5,7 @@ import { officialDownloads, type DownloadSlug } from '@/content/downloads';
 import { translatedLocales } from '@/i18n/config';
 import { getPageContent } from '@/content/pages';
 
-const versions = {"filmcraft": "0.20.1", "vectorcraft": "0.24.1", "photocraft": "0.23.1", "lightcraft": "0.21.1", "pdfcraft": "0.21.1", "effectcraft": "0.24.1", "designcraft": "0.20.1", "figcraft": "0.18.1", "wordcraft": "0.18.1", "soundcraft": "0.20.1", "deckcraft": "0.18.1", "cadcraft": "0.20.1", "gridcraft": "0.19.1", "craft-launcher": "0.19.2"};
+const versions = {"photocraft": "0.24.6", "vectorcraft": "0.25.3", "filmcraft": "0.21.1", "lightcraft": "0.23.0", "pdfcraft": "0.23.2", "effectcraft": "0.26.0", "designcraft": "0.22.0", "figcraft": "0.20.0", "wordcraft": "0.21.0", "soundcraft": "0.21.0", "deckcraft": "0.20.0", "cadcraft": "0.21.0", "gridcraft": "0.20.0", "craft-launcher": "0.21.0"};
 describe('October 20 verified release and community refresh', () => {
  it('records published assets instead of newer release-named development commits', () => {
   for (const [slug, version] of Object.entries(versions)) {
@@ -13,7 +13,7 @@ describe('October 20 verified release and community refresh', () => {
    if (slug !== 'craft-launcher') {
     const snapshot = officialDownloads[slug as DownloadSlug];
     expect(snapshot.version).toBe(version);
-    expect(snapshot.checkedAt).toBe("2026-11-15");
+    expect(snapshot.checkedAt).toBe("2026-12-16");
     expect(snapshot.packages.every(p => p.filename.includes(version) && p.sizeBytes > 0)).toBe(true);
    }
   }

@@ -81,6 +81,17 @@ export default function TutorialsPage() {
           <p className="updated">Last updated: <PageUpdated path="/tutorials/" /></p>
         </header>
 
+        <section className="content-section new-lessons" aria-labelledby="new-lessons">
+          <h2 id="new-lessons">New walkthroughs</h2>
+          <div className="tutorial-grid">
+            <article className="tutorial-card"><h3><Link href="/tutorials/photocraft-data-sets/">PhotoCraft data sets</Link></h3><p>Make two cards from one layered design. Change the headline and show a badge on just one card using a two-row CSV.</p></article>
+            <article className="tutorial-card"><h3><Link href="/tutorials/anicraft-vector-animation/">AniCraft vector animation</Link></h3><p>Move a shape across twelve frames, fix a jump between poses and export a short animated image.</p></article>
+            <article className="tutorial-card"><h3><Link href="/tutorials/hyperframes-title-template/">HyperFrames title template</Link></h3><p>Download a four-second HTML title, edit the text once per layout and prepare wide and vertical cuts for a video timeline.</p></article>
+            <article className="tutorial-card"><h3><Link href="/tutorials/creative-media-workflows/">Video and audio workflow</Link></h3><p>Price a five-second HappyWan shot, test continuity across a cut and prepare local audio with ACE Music V1 Flash.</p></article>
+          </div>
+          <p>Working with scanned pages? <a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models">IBM’s Granite Docling V2</a> extracts structured content. Start with a page containing a table and two columns. Check reading order, totals and merged cells against the original PDF before reusing the text.</p>
+        </section>
+
         <LearningLibrary />
 
         <section className="content-section" aria-labelledby="paths-heading">

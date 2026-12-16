@@ -937,6 +937,11 @@ html:is([lang="ja"],[lang="ko"]) :is(h1,h2,h3,p,a,span,small,th,td,summary) { le
 .tutorials-page .content-section[aria-labelledby="paths-heading"] { margin-top: 56px; }
 .tutorials-page .tutorial-grid { gap: 16px; }
 .tutorials-page .tutorial-card { border-radius: 6px; }
+.new-lessons .tutorial-grid { margin-block: 1.25rem; background: transparent; border: 0; }
+.new-lessons .tutorial-card { min-height: 0; grid-template-rows: auto 1fr; gap: .65rem; padding: 1.5rem; border: 1px solid var(--line); }
+.new-lessons h3 { font-size: 1.35rem; }
+.new-lessons p { max-width: 72ch; color: var(--muted); }
+.new-lessons a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: .18em; }
 .tutorial-exercise { padding: 16px 20px; border-top: 1px solid var(--line); }
 .tutorial-exercise summary { min-height: 32px; cursor: pointer; font-size: .85rem; font-weight: 650; }
 .tutorials-page .tutorial-exercise ol { margin-top: 14px; padding: 0 0 0 20px; }

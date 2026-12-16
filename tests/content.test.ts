@@ -59,9 +59,9 @@ describe("app content contract", () => {
         .filter((app) => ["vectorcraft", "filmcraft", "lightcraft"].includes(app.slug))
         .map(({ slug, status, version }) => ({ slug, status, version })),
     ).toEqual([
-      { slug: "vectorcraft", status: "in-development", version: "0.24.1" },
-      { slug: "filmcraft", status: "in-development", version: "0.20.1" },
-      { slug: "lightcraft", status: "in-development", version: "0.21.1" },
+      { slug: "vectorcraft", status: "in-development", version: "0.25.3" },
+      { slug: "filmcraft", status: "in-development", version: "0.21.1" },
+      { slug: "lightcraft", status: "in-development", version: "0.23.0" },
     ]);
   });
 

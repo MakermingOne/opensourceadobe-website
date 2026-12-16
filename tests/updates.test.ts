@@ -7,12 +7,13 @@ import { sourcesById } from "@/content/sources";
 import { pageUpdatedAt } from "@/content/page-dates";
 
 describe("dated development journal", () => {
-  it("keeps exactly one brief for every calendar day, through November 20", () => {
-    expect(latestUpdateDate).toBe("2026-11-20");
+  it("keeps exactly one brief for every calendar day, through December 16", () => {
+    expect(latestUpdateDate).toBe("2026-12-16");
     const dates = dailyUpdates.map((issue) => issue.date);
     expect(new Set(dates).size).toBe(dates.length);
     for (let day = 13; day <= 31; day++) expect(dates).toContain(`2026-10-${day}`);
-    for (let day = 1; day <= 20; day++) expect(dates).toContain(`2026-11-${String(day).padStart(2, "0")}`);
+    for (let day = 1; day <= 30; day++) expect(dates).toContain(`2026-11-${String(day).padStart(2, "0")}`);
+    for (let day = 1; day <= 16; day++) expect(dates).toContain(`2026-12-${String(day).padStart(2, "0")}`);
     expect(publishedRoutes).toContain("/updates/2026-10-18/");
     expect(publishedRoutes).toContain("/updates/2026-10-19/");
   });
@@ -47,6 +48,6 @@ describe("dated development journal", () => {
     expect(source?.accessedAt).toBe("2026-10-16");
     expect(appsBySlug.get("vectorcraft")?.sourceIds).toContain("vectorcraft-rpm-runtime-limits");
     expect(guideBySlug.vectorcraft.platformNotes.find(([platform]) => platform === "Linux")?.[1]).toContain("libm GLIBC_2.35");
-    expect(pageUpdatedAt("/apps/vectorcraft/")).toBe("2026-11-16");
+    expect(pageUpdatedAt("/apps/vectorcraft/")).toBe("2026-12-16");
   });
 });
