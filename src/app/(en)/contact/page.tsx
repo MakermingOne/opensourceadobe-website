@@ -37,6 +37,7 @@ export default function ContactPage() {
         <div>
           <h2 id="submission-heading">Submit your tool</h2>
           <p>Tell us what your tool does, who it helps and how readers can try it. Include current pricing and a documentation or demo link.</p>
+          <div className="partner-links"><a href="https://opensourceadobe.com/partners/">Submit your tool online →</a><a href="https://opensourceadobe.com/partners/pricing/">View sponsorship pricing</a></div>
           <ContactEmailLink type="tool_submission" href={contactLinks.submission} className="button">Submit a tool by email →</ContactEmailLink>
           <details className="contact-template">
             <summary>View the submission template</summary>

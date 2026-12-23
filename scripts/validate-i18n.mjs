@@ -82,6 +82,12 @@ for (const [url, entry] of entries) {
       if (target.origin !== origin) continue;
       const pathname = decodeURIComponent(target.pathname);
       try {
+        // These links belong to the same-origin sponsorship Worker, tested in sponsor-kit.
+        if (["/partners/", "/partners/pricing/", "/partners/terms/"].includes(pathname) && !target.hash) {
+          await stat("sponsor-kit/public/index.html");
+          await stat("sponsor-kit/src/worker.mjs");
+          continue;
+        }
         const destination = fileFor(pathname);
         await stat(destination);
         if (target.hash && pathname.endsWith("/")) {

@@ -20,7 +20,7 @@
         result.u = cleanUrl(event.u);
         result.r = cleanUrl(event.r);
         // Discard free-text properties, click labels, errors and campaign values.
-        if (event.e === "outbound_click") result.p = { href: cleanUrl(event.p && event.p.href) };
+        if (event.e === "outbound_click" && !(window.location && window.location.pathname && window.location.pathname.startsWith("/partners/"))) result.p = { href: cleanUrl(event.p && event.p.href) };
         if (event.ft) result.ft = { r: cleanUrl(event.ft.r) };
         return result;
       });

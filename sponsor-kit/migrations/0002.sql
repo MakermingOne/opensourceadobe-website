@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS auth_tokens (
+ digest TEXT PRIMARY KEY, purpose TEXT NOT NULL, expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS mail_log (
+ seq INTEGER NOT NULL, audience TEXT NOT NULL, state TEXT NOT NULL, updated INTEGER NOT NULL,
+ PRIMARY KEY(seq,audience)
+);
+CREATE TABLE IF NOT EXISTS audit (
+ id INTEGER PRIMARY KEY, actor TEXT NOT NULL, app TEXT NOT NULL, action TEXT NOT NULL, at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS purchases (
+ app TEXT PRIMARY KEY, reported INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS history_app ON history(app,seq);
+CREATE INDEX IF NOT EXISTS mail_cleanup ON mail_log(updated);

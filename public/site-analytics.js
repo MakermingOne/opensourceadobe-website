@@ -30,6 +30,11 @@
       for (const name of [...params.keys()]) {
         if (['dl', 'dr'].includes(name)) params.set(name, clean(params.get(name)));
         // Only our enumerated interaction properties are permitted.
+        if (params.get('en') === 'purchase') {
+          if (name === 'ep.transaction_id' && /^[a-f0-9]{64}$/.test(params.get(name))) continue;
+          if (name === 'epn.value' && /^9[.]9(?:0)?$/.test(params.get(name))) continue;
+          if (name === 'ep.currency' && params.get(name) === 'USD') continue;
+        }
         if (/^(ep|epn|up|upn)\./.test(name) && !['ep.contact_type', 'ep.entry_point', 'epn.percent_scrolled'].includes(name)) params.delete(name);
       }
     };
@@ -39,7 +44,8 @@
       const params = new URLSearchParams(base.search);
       for (const [key, value] of new URLSearchParams(line)) params.set(key, value);
       safe(params);
-      if (!['page_view', 'contact_email_click', 'tutorial_source_download', 'scroll', 'user_engagement'].includes(params.get('en'))) continue;
+      if (!['page_view', 'contact_email_click', 'tutorial_source_download', 'editorial_selected', 'sponsor_selected', 'sponsor_applied', 'editorial_applied', 'sponsor_checkout', 'sponsor_redirect', 'sponsor_failed', 'purchase', 'scroll', 'user_engagement'].includes(params.get('en'))) continue;
+      if (params.get('en') === 'purchase' && !params.has('ep.transaction_id')) continue;
       if (params.get('en') === 'page_view') {
         const path = params.get('dl');
         if (path === lastSentPage) continue;

@@ -94,3 +94,14 @@ describe('privacy and analytics boundaries', () => {
     expect(b.sent).toHaveLength(2);
   });
 });
+
+it('strips unknown data from sponsorship events and accepts only opaque transaction identifiers', async () => {
+  const b=browser();
+  const endpoint='https://www.google-analytics.com/g/collect?tid=G-KRT8VCTFXX';
+  await b.window.fetch(endpoint+'&en=sponsor_applied&ep.email=private');
+  await b.window.fetch(endpoint+'&en=purchase&ep.transaction_id=private');
+  await b.window.fetch(endpoint+'&en=purchase&ep.transaction_id='+'a'.repeat(64)+'&epn.value=9.9&ep.currency=USD&ep.email=private');
+  expect(b.sent).toHaveLength(2);
+  expect(b.sent[1]).toContain('epn.value=9.9');
+  expect(b.sent.join(' ')).not.toContain('private');
+});

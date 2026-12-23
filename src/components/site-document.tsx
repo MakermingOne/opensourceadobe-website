@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { PrivacyControls } from "@/components/privacy-controls";
+import { SponsoredTools } from "@/components/sponsored-tools";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { isProductionDeployment } from "@/lib/deployment";
@@ -73,6 +74,7 @@ export function SiteDocument({ children, locale = "en" }: Readonly<{ children: R
         <a className="skip-link" href="#main-content">{copy.skip}</a>
         <SiteHeader locale={locale} />
         <main id="main-content">{children}</main>
+        {isProduction && locale === "en" ? <SponsoredTools /> : null}
         <SiteFooter locale={locale} />
         {loadAnalytics ? <PrivacyControls locale={locale} /> : null}
       </body>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!--metrics-->
+    <title>Tool submissions</title>
+    <link rel="stylesheet" href="/partners/site.css" />
+    <script defer src="/partners/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a id="brand" href="/partners/">Tool submissions</a>
+        <nav>
+          <a id="submit" href="/partners/">Submit a tool</a
+          ><a hidden id="mine" href="/partners/status/">My submission</a
+          ><a hidden id="queue" href="/partners/admin/">Review queue ↗</a><a id="contact">Contact ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="demo" hidden>Local preview · Simulated payments · No charges or emails</p>
+      <p id="message" role="alert" hidden></p>
+      <!--server-copy-->
+      <section id="apply" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">Tool submissions</div>
+            <h1>Share your tool<span>.</span></h1>
+            <p id="intro"></p>
+          </div>
+          <svg viewBox="0 0 280 147" width="280" height="147" aria-hidden="true">
+            <g transform="rotate(-10 130 70)" stroke="#101114" stroke-width="2">
+              <path fill="#c6f36d" d="M48 35h54l14 16h92v82H48z" />
+              <path fill="#fff" d="M69 15h116l18 18v80H69z" />
+              <path fill="#b4caff" d="M185 15v18h18" />
+              <path stroke-width="5" d="M82 32h55m-55 11h76" />
+              <path fill="#285fdc" d="m48 133 19-69h160l-19 69z" />
+              <path stroke="white" stroke-width="4" d="m90 88-5 19m-7-10h19" />
+            </g>
+            <g transform="translate(218 49) rotate(11)">
+              <circle r="35" stroke="#101114" stroke-width="2" fill="#c6f36d" />
+              <path fill="none" stroke="#101114" stroke-width="5" d="M-12 12 12-12m-23 0h23v23" />
+            </g>
+          </svg>
+        </div>
+        <div class="layout">
+          <form id="form">
+            <fieldset>
+              <legend>01 <b>Choose a submission</b></legend>
+              <div class="choices">
+                <label class="choice"
+                  ><input type="radio" name="kind" value="editorial" checked /><strong>Editorial</strong
+                  ><em>Free</em
+                  ><small>Suggest a tool for review. Publication is not guaranteed.</small></label
+                >
+                <label class="choice"
+                  ><input type="radio" name="kind" value="sponsored" /><strong>Sponsored</strong
+                  ><em id="price"></em><small id="offer"></small
+                ></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>02 <b>Tool details</b></legend>
+              <div class="grid">
+                <label
+                  >Tool name<input name="name" maxlength="60" placeholder="Your product" required
+                /></label>
+                <label
+                  >Website<input
+                    name="url"
+                    type="url"
+                    maxlength="320"
+                    placeholder="https://example.com"
+                    required
+                /></label>
+                <label>Category<select name="category"></select></label>
+                <label
+                  >Pricing<select name="pricing">
+                    <option>Free</option>
+                    <option>Freemium</option>
+                    <option>Paid</option>
+                  </select></label
+                >
+                <label class="full"
+                  >What can someone do with it?<textarea
+                    name="tagline"
+                    rows="2"
+                    minlength="8"
+                    maxlength="140"
+                    required
+                    placeholder="Describe one task in a short sentence."
+                  ></textarea>
+                </label>
+                <label class="full"
+                  >Contact email<input
+                    type="email"
+                    name="email"
+                    maxlength="180"
+                    required
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                /></label>
+                <input name="fax" hidden tabindex="-1" autocomplete="off" />
+                <label class="agree full"
+                  ><input type="checkbox" name="consent" required /> I can authorize publication of these
+                  details. My email stays private.</label
+                >
+              </div>
+            </fieldset>
+            <label class="agree full"
+              ><input type="checkbox" name="acceptTerms" required /><span
+                >I accept the
+                <a href="/partners/terms/" target="_blank" rel="noopener">terms and refund policy</a> and
+                agree to receive emails about this submission. See
+                <a href="/privacy/" target="_blank" rel="noopener">privacy</a>.</span
+              ></label
+            >
+            <p id="pending" hidden>
+              Payment invitations are on hold. Submit now to be considered when a spot opens.
+            </p>
+            <button id="send">Submit for review →</button>
+            <p class="muted" id="notice" role="status"></p>
+          </form>
+          <aside>
+            <div class="eyebrow" id="preview-title">Submission preview</div>
+            <div class="card">
+              <div class="badge" id="badge">Editorial suggestion</div>
+              <h2 id="preview-name">Your tool</h2>
+              <p id="preview-copy">A short description of what your tool helps people do.</p>
+              <div class="bar">
+                <small id="preview-price">Free</small><strong>Visit website ↗</strong>
+              </div>
+            </div>
+            <div id="placements" hidden>
+              <h3>Where it will appear</h3>
+              <ul id="pages"></ul>
+            </div>
+            <h3>What happens next</h3>
+            <p id="next"></p>
+          </aside>
+        </div>
+      </section>
+      <section hidden id="status">
+        <div class="eyebrow">Submission status</div>
+        <h1 id="status-name"></h1>
+        <div id="status-body"></div>
+      </section>
+      <section hidden id="admin">
+        <div class="eyebrow">Partner desk</div>
+        <h1>Review queue<span>.</span></h1>
+        <form id="login" hidden>
+          <label>Owner email<input type="email" name="email" autocomplete="email" required /></label
+          ><button>Send a sign-in link</button>
+          <p id="sent" role="status"></p>
+        </form>
+        <div id="list"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span id="footer"></span><a href="/partners/pricing/">Pricing</a
+      ><a href="/partners/terms/">Terms &amp; refunds</a
+      ><a id="privacy" hidden href="/privacy/">Privacy</a
+      ><button id="stats" class="text" hidden>Analytics settings</button>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "sponsor-kit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "node local.mjs"
+  },
+  "dependencies": {
+    "@waffo/pancake-ts": "0.30.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "example",
+  "name": "Studio Directory",
+  "origin": "https://example.org",
+  "support": "studio@example.org",
+  "description": "Get your creative software in front of video editors.",
+  "price": 990,
+  "currency": "USD",
+  "days": 30,
+  "holdHours": 48,
+  "categories": [
+    { "id": "video", "title": "Video editing", "pages": { "/": "Home", "/video/": "Video tools" } }
+  ]
+}

@@ -15,10 +15,14 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
           <p className="wordmark wordmark--footer">OpenSource<span>Adobe</span></p>
           <p className="footer-note">{copy.footerNote}</p>
           <a className="footer-findly" href="https://findly.tools/open-source-adobe?utm_source=open-source-adobe" target="_blank" rel="noopener noreferrer">
-            {/* Official Findly embed: the badge URL must stay on findly.tools so listing verification can see it. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="175" height="55" />
+            {/* Official Findly embed: the link must stay on findly.tools so listing verification can see it. */}
+            Featured on Findly.tools<span aria-hidden="true"> ↗</span>
           </a>
+          <div className="partner-links" lang="en">
+            <a href="https://opensourceadobe.com/partners/">Submit a tool</a>
+            <a href="https://opensourceadobe.com/partners/pricing/">Sponsorship pricing</a>
+            <a href="https://opensourceadobe.com/partners/terms/">Terms &amp; refunds</a>
+          </div>
         </div>
         <nav aria-label={copy.footerNav} className="footer-links">
           {footerGroups.map((group, index) => <div className="footer-link-group" key={group.title}>

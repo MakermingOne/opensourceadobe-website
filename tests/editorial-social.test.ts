@@ -53,14 +53,16 @@ describe("requested editorial corrections", () => {
     expect(footer).not.toContain("Latest brief:");
     expect(footer).toContain("FooterUpdatedDate");
   });
-  it("embeds the free Findly badge with the official listing attributes", () => {
+  it("embeds the free Findly listing as a subtle text link with the official attributes", () => {
     const footer = readFileSync("src/components/site-footer.tsx", "utf8");
     expect(footer).toContain('href="https://findly.tools/open-source-adobe?utm_source=open-source-adobe"');
     expect(footer).toContain('target="_blank"');
     expect(footer).toContain('rel="noopener noreferrer"');
-    expect(footer).toContain('src="https://findly.tools/badges/findly-tools-badge-light.svg"');
-    expect(footer).toContain('alt="Featured on Findly.tools"');
-    expect(footer).toContain('width="175"');
-    expect(footer).toContain('height="55"');
+    expect(footer).toContain('className="footer-findly"');
+    // 文字链接形式（不再是 175x55 图片徽章），保留 findly.tools 官方回链供收录验证
+    expect(footer).toContain("Featured on Findly.tools");
+    expect(footer).not.toContain("findly-tools-badge-light.svg");
+    expect(footer).not.toContain('width="175"');
+    expect(footer).not.toContain('height="55"');
   });
 });

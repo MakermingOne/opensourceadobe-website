@@ -13,6 +13,10 @@ export default defineConfig([
     "out/**",
     "node_modules/**",
     "_temp/**",
+    "_knowledge_base/**",
+    ".playwright-cli/**",
+    "sponsor-kit/.local/**",
+    "sponsor-kit/.wrangler/**",
     "output/**",
   ]),
 ]);
