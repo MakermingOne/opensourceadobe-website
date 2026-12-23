@@ -3,6 +3,7 @@ import { useState } from "react";
 import { apps } from "@/content/apps";
 import { officialAssetUrl, officialDownloads, type DownloadSlug } from "@/content/downloads";
 import { frontendCopy } from "@/i18n/frontend";
+import { VectorCraftRecoveryNote } from "@/components/vectorcraft-recovery-note";
 import { localePath, localizedPaths, type Locale } from "@/i18n/config";
 
 export function DownloadPicker({ locale = "en" }: { locale?: Locale }) {
@@ -20,6 +21,7 @@ export function DownloadPicker({ locale = "en" }: { locale?: Locale }) {
       <div><label htmlFor="download-app">{copy.app}</label><select id="download-app" value={slug} onChange={(event) => setSlug(event.target.value as DownloadSlug)}>{apps.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}</select></div>
       <div><label htmlFor="download-system">{copy.system}</label><select id="download-system" value={system} onChange={(event) => setSystem(Number(event.target.value))}>{release.packages.map((item, index) => <option key={item.platform} value={index}>{item.platform}</option>)}</select></div>
     </div>
+    {slug === "vectorcraft" && <VectorCraftRecoveryNote locale={locale} />}
     <div className="download-picker__result" aria-live="polite" aria-atomic="true">
       <p><strong>{app.name} {release.version}</strong><span>{asset.platform} · {(asset.sizeBytes / 1024 / 1024).toFixed(1)} MB · {asset.filename.split(".").at(-1)?.toUpperCase()}</span></p>
       <a className="button" href={officialAssetUrl(slug, asset.filename)}>{copy.download} {app.name} ↗</a>

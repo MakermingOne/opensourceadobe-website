@@ -12,7 +12,7 @@ for (const width of [320, 390, 768, 1440]) {
     const download = picker.getByRole("link", { name: "Download PdfCraft" });
     await expect(download).toHaveAttribute("href", /pdfcraft-0\.23\.2-macos-universal\.dmg$/);
     await picker.getByLabel("Choose an app", { exact: true }).selectOption("vectorcraft");
-    await expect(picker.getByRole("link", { name: "Download VectorCraft" })).toHaveAttribute("href", /vectorcraft-0\.25\.3-macos-universal\.dmg$/);
+    await expect(picker.getByRole("link", { name: "Download VectorCraft" })).toHaveAttribute("href", /vectorcraft-0\.27\.0-macos-universal\.dmg$/);
     if (width < 960) {
       await page.locator(".mobile-menu > summary").click();
       await page.locator(".mobile-menu > summary").press("Escape");

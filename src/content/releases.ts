@@ -1,7 +1,7 @@
 // Baseline checked October 15; subsequent app-specific refreshes are dated below.
 // This is an editorial snapshot, not a runtime API.
 export const releaseCheckedAt = "2026-10-15";
-const releaseCheckDates: Record<string, string> = {"filmcraft": "2026-12-16", "vectorcraft": "2026-12-16", "photocraft": "2026-12-16", "lightcraft": "2026-12-16", "pdfcraft": "2026-12-16", "effectcraft": "2026-12-16", "designcraft": "2026-12-16", "figcraft": "2026-12-16", "wordcraft": "2026-12-16", "soundcraft": "2026-12-16", "deckcraft": "2026-12-16", "cadcraft": "2026-12-16", "gridcraft": "2026-12-16", "craft-launcher": "2026-12-16"};
+const releaseCheckDates: Record<string, string> = {"filmcraft": "2026-12-16", "vectorcraft": "2026-12-23", "photocraft": "2026-12-16", "lightcraft": "2026-12-16", "pdfcraft": "2026-12-16", "effectcraft": "2026-12-16", "designcraft": "2026-12-16", "figcraft": "2026-12-16", "wordcraft": "2026-12-16", "soundcraft": "2026-12-16", "deckcraft": "2026-12-16", "cadcraft": "2026-12-16", "gridcraft": "2026-12-16", "craft-launcher": "2026-12-16"};
 export function releaseCheckedOn(slug: string) {
   return releases.some((release) => release.slug === slug) ? releaseCheckDates[slug] ?? releaseCheckedAt : "Not verified";
 }
@@ -14,9 +14,9 @@ export const releases = [
   },
   {
     "slug": "vectorcraft",
-    "version": "0.25.3",
-    "publishedAt": "2026-12-07T13:53:05Z",
-    "url": "https://github.com/storytold/vectorcraft/releases/tag/v0.25.3"
+    "version": "0.27.0",
+    "publishedAt": "2026-12-21T13:14:38Z",
+    "url": "https://github.com/storytold/vectorcraft/releases/tag/v0.27.0"
   },
   {
     "slug": "filmcraft",

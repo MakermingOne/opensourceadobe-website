@@ -48,6 +48,6 @@ describe("dated development journal", () => {
     expect(source?.accessedAt).toBe("2026-10-16");
     expect(appsBySlug.get("vectorcraft")?.sourceIds).toContain("vectorcraft-rpm-runtime-limits");
     expect(guideBySlug.vectorcraft.platformNotes.find(([platform]) => platform === "Linux")?.[1]).toContain("libm GLIBC_2.35");
-    expect(pageUpdatedAt("/apps/vectorcraft/")).toBe("2026-12-16");
+    expect(pageUpdatedAt("/apps/vectorcraft/")).toBe("2026-12-23");
   });
 });

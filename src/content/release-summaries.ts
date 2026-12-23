@@ -11,6 +11,6 @@ export const releaseSummaries: Record<string, string> = {
   "gridcraft": "The update revises chart handling, pivot refreshes, CSV import and printing.",
   "soundcraft": "MIDI fixes cover held notes after seeking and releases at clip boundaries.",
   "figcraft": "Variant values move into an Edit property window with one row per property.",
-  "vectorcraft": "The command palette recognises more word forms, including plurals.",
+  "vectorcraft": "The official release fixes a Data Recovery bug involving shared recovery folders, and expands Repeater and Create Font.",
   "photocraft": "The update changes gradient sampling for strokes and avoids redundant copies for opaque clipping bases."
 };

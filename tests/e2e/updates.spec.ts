@@ -140,10 +140,10 @@ test("October 17 connects the new release, bounded export guidance and community
   await expect(page.locator("#community-pdfcraft-printer-follow-up")).toContainText("Community report");
   await expect(page.locator("#community-pdfcraft-printer-follow-up")).toContainText("not a universal fix");
   await page.goto("/apps/vectorcraft/");
-  await expect(page.getByRole("heading", { name: "Version 0.25.3", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Version 0.27.0", exact: true })).toBeVisible();
   const buttons = page.getByRole("link", { name: /^Download VectorCraft for/ });
   await expect(buttons).toHaveCount(3);
-  for (const button of await buttons.all()) await expect(button).toHaveAttribute("href", /^https:\/\/github\.com\/storytold\/vectorcraft\/releases\/download\/v0\.25\.3\//);
+  for (const button of await buttons.all()) await expect(button).toHaveAttribute("href", /^https:\/\/github\.com\/storytold\/vectorcraft\/releases\/download\/v0\.27\.0\//);
   await page.getByText("Can VectorCraft open Illustrator files?", { exact: true }).click();
   await expect(page.locator("details[open]")).toContainText("one artboard per file and no transparency");
   await page.goto("/download/");

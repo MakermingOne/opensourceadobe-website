@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { dailyUpdates } from '@/content/updates';
 import { releases, releaseCheckedOn } from '@/content/releases';
 import { officialDownloads, type DownloadSlug } from '@/content/downloads';
+import { sourcesById } from '@/content/sources';
 import { getPageContent } from '@/content/pages';
 import { translatedLocales, localizedPaths } from '@/i18n/config';
 
@@ -24,11 +25,20 @@ it('archives all 21 releases by exact Beijing time without backdating checks', (
  expect(today.entries[0].impact).toContain('No precise source publication time');
 });
 
-it('connects current packages to an exact published release in the historical brief', () => {
+it('connects current packages to exact official releases without rewriting historical briefs', () => {
  const entries = dailyUpdates.flatMap(i => i.entries);
  for (const release of releases) {
-  expect(entries.some(e => e.sourceUrl === release.url && e.eventPublishedAt === release.publishedAt)).toBe(true);
-  expect(releaseCheckedOn(release.slug)).toBe(["pdfcraft", "wordcraft"].includes(release.slug) ? "2026-12-16" : "2026-12-16");
+  if (release.slug === 'vectorcraft') {
+   // Standalone safety correction after the December 16 archive cutoff.
+   expect(release.url).toBe('https://github.com/storytold/vectorcraft/releases/tag/v0.27.0');
+   expect(release.publishedAt).toBe('2026-12-21T13:14:38Z');
+   expect(sourcesById.get('vectorcraft-release')?.url).toBe(release.url);
+   expect(entries.some(e => e.sourceUrl === 'https://github.com/storytold/vectorcraft/releases/tag/v0.25.3')).toBe(true);
+   expect(officialDownloads.vectorcraft.packages.map(p => p.sizeBytes)).toEqual([201986048, 492483072, 236202488]);
+  } else {
+   expect(entries.some(e => e.sourceUrl === release.url && e.eventPublishedAt === release.publishedAt)).toBe(true);
+  }
+  expect(releaseCheckedOn(release.slug)).toBe(release.slug === 'vectorcraft' ? '2026-12-23' : '2026-12-16');
   if (release.slug === 'craft-launcher') continue;
   const download = officialDownloads[release.slug as DownloadSlug];
   expect(download.version).toBe(release.version);

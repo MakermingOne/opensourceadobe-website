@@ -27,27 +27,27 @@ export const officialDownloads = {
     ]
   },
   "vectorcraft": {
-    "version": "0.25.3",
-    "publishedAt": "2026-12-07T13:53:05Z",
-    "checkedAt": "2026-12-16",
+    "version": "0.27.0",
+    "publishedAt": "2026-12-21T13:14:38Z",
+    "checkedAt": "2026-12-23",
     "packages": [
       {
         "platform": "Windows x64",
         "description": "MSI installer · 64-bit Intel / AMD PCs",
-        "filename": "vectorcraft-0.25.3-windows-x64.msi",
-        "sizeBytes": 204034048
+        "filename": "vectorcraft-0.27.0-windows-x64.msi",
+        "sizeBytes": 201986048
       },
       {
         "platform": "macOS",
         "description": "Universal DMG · Apple silicon and Intel Macs",
-        "filename": "vectorcraft-0.25.3-macos-universal.dmg",
-        "sizeBytes": 493534741
+        "filename": "vectorcraft-0.27.0-macos-universal.dmg",
+        "sizeBytes": 492483072
       },
       {
         "platform": "Linux x86_64",
         "description": "AppImage · 64-bit Intel / AMD systems",
-        "filename": "vectorcraft-0.25.3-linux-x86_64.AppImage",
-        "sizeBytes": 231315960
+        "filename": "vectorcraft-0.27.0-linux-x86_64.AppImage",
+        "sizeBytes": 236202488
       }
     ]
   },

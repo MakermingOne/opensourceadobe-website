@@ -6,7 +6,7 @@ import { sourcesById } from "@/content/sources";
 import { guideBySlug } from "@/content/guides";
 
 describe("official keyword landing pages", () => {
-  for (const slug of ["pdfcraft", "photocraft"] as const) {
+  for (const slug of ["pdfcraft", "photocraft", "vectorcraft"] as const) {
     it(`${slug} download snapshot matches the app and immutable release`, () => {
       const record = officialDownloads[slug];
       expect(record.version).toBe(appsBySlug.get(slug)?.version);
@@ -21,8 +21,8 @@ describe("official keyword landing pages", () => {
     });
   }
   it("updates rechecked sources without changing unrelated source dates", () => {
-    expect(releaseCheckedOn("vectorcraft")).toBe("2026-12-16");
-    expect(sourcesById.get("vectorcraft-official")?.accessedAt).toBe("2026-12-16");
+    expect(releaseCheckedOn("vectorcraft")).toBe("2026-12-23");
+    expect(sourcesById.get("vectorcraft-official")?.accessedAt).toBe("2026-12-23");
     expect(sourcesById.get("artcraft-repository")?.accessedAt).toBe("2026-10-14");
   });
   it("publishes a bounded PdfCraft guide instead of an untested review", () => {

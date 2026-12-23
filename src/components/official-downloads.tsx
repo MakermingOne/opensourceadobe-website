@@ -2,6 +2,7 @@ import Link from "next/link";
 import { officialAssetUrl, officialDownloads, type DownloadSlug } from "@/content/downloads";
 import { releasesBySlug } from "@/content/releases";
 import { Eyebrow } from "@/components/eyebrow";
+import { VectorCraftRecoveryNote } from "@/components/vectorcraft-recovery-note";
 
 export function OfficialDownloads({ slug, name, platformNotes }: { slug: DownloadSlug; name: string; platformNotes?: Array<[string, string]> }) {
   const record = officialDownloads[slug];
@@ -15,6 +16,7 @@ export function OfficialDownloads({ slug, name, platformNotes }: { slug: Downloa
       <p>Free and open source. Choose your system below; every download comes directly from the official storytold/{slug} repository. We do not host or repackage installers.</p>
       <p><strong>Version {record.version}</strong> · Released <time dateTime={record.publishedAt}>{record.publishedAt.slice(0, 10)}</time> · <a href={`https://github.com/storytold/${slug}/releases/latest`} target="_blank" rel="noreferrer">Check for a newer release ↗</a></p>
     </div>
+    {slug === "vectorcraft" && <VectorCraftRecoveryNote />}
     <div className="platform-grid platform-grid--3">
       {record.packages.map((item) => <article key={item.platform}>
         <h3>{item.platform}</h3>

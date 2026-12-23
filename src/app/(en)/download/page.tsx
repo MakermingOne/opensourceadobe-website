@@ -1,4 +1,5 @@
 import { DownloadPicker } from "@/components/download-picker";
+import { VectorCraftRecoveryNote } from "@/components/vectorcraft-recovery-note";
 import { enPages } from "@/content/pages/en";
 import { PageUpdated } from "@/components/page-updated";
 import type { Metadata } from "next";
@@ -75,6 +76,7 @@ export default function DownloadPage() {
                     <div><dt>License</dt><dd>MIT or Apache-2.0</dd></div>
                   </dl>
                 </div>
+                {app.slug === "vectorcraft" && <VectorCraftRecoveryNote />}
                 <div className="download-card__actions">
                   <Link className="text-link" href={`/apps/${app.slug}/#download-heading`}>Choose your {app.name} download</Link>
                   <div className="download-jump-links" aria-label={`${app.name} platform downloads`}>{officialDownloads[app.slug as DownloadSlug].packages.map((item) => <a className="button button--secondary" key={item.platform} href={officialAssetUrl(app.slug as DownloadSlug, item.filename)}>{item.platform} ↗</a>)}</div>
