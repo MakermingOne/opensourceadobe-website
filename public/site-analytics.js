@@ -7,20 +7,20 @@
   let enabled = true;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
-    if (saved?.choice === 'rejected' && Date.now() - saved.at < lifetime) enabled = false;
-  } catch { /* Use the default when the browser cannot read a preference. */ }
+    if (saved && saved.choice === 'rejected' && Date.now() - saved.at < lifetime) enabled = false;
+  } catch (ignored) { /* Use the default when the browser cannot read a preference. */ }
   let started = false;
   let previousPath;
   const clean = (value) => {
     try { const u = new URL(value); return /^https?:$/.test(u.protocol) ? u.origin + u.pathname : ''; }
-    catch { return ''; }
+    catch (ignored) { return ''; }
   };
   // Enhanced measurement can emit its own history events even when the config
   // disables the initial page view. Sanitize and deduplicate the actual wire
   // payload, including batched events, before either GA transport can send it.
   const isGA = (value) => {
     try { const u = new URL(value); return /(^|\.)google-analytics\.com$/.test(u.hostname) && /\/g\/collect$/.test(u.pathname); }
-    catch { return false; }
+    catch (ignored) { return false; }
   };
   let lastSentPage;
   const sanitizeGA = (url, body = '') => {
@@ -55,7 +55,7 @@
   window.fetch = (input, init) => {
     const url = typeof input === 'string' ? input : input.url || String(input);
     if (!isGA(url)) return fetchOriginal(input, init);
-    const urls = sanitizeGA(url, typeof init?.body === 'string' ? init.body : '');
+    const urls = sanitizeGA(url, typeof (init && init.body) === 'string' ? init.body : '');
     if (!urls) return Promise.resolve(new Response(null, {status: 204}));
     return Promise.all(urls.map(url => fetchOriginal(url, {...init, body: undefined, referrerPolicy: 'no-referrer'}))).then(results => results[0]);
   };
@@ -127,7 +127,7 @@
       try {
         localStorage.setItem(key, JSON.stringify({ choice: next, at: Date.now() }));
         saved = true;
-      } catch { /* Apply the choice for this document. */ }
+      } catch (ignored) { /* Apply the choice for this document. */ }
 
       if (enabled === wasEnabled) return;
       window.dispatchEvent(new Event('site-privacy-change'));

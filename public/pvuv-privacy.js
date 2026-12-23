@@ -5,11 +5,11 @@
     try {
       const url = new URL(value);
       return /^https?:$/.test(url.protocol) ? url.origin + url.pathname : undefined;
-    } catch { return undefined; }
+    } catch (ignored) { return undefined; }
   };
   const sanitize = (body) => {
     // Embedded pages and visitors who have opted out do not send events.
-    if (window.self !== window.top || window.sitePrivacy?.get() === "rejected") return null;
+    if (window.self !== window.top || (window.sitePrivacy && window.sitePrivacy.get() === "rejected")) return null;
     try {
       const input = JSON.parse(body);
       const events = (Array.isArray(input) ? input : [input]).map((event) => {
@@ -20,17 +20,17 @@
         result.u = cleanUrl(event.u);
         result.r = cleanUrl(event.r);
         // Discard free-text properties, click labels, errors and campaign values.
-        if (event.e === "outbound_click") result.p = { href: cleanUrl(event.p?.href) };
+        if (event.e === "outbound_click") result.p = { href: cleanUrl(event.p && event.p.href) };
         if (event.ft) result.ft = { r: cleanUrl(event.ft.r) };
         return result;
       });
       return JSON.stringify(Array.isArray(input) ? events : events[0]);
-    } catch { return null; }
+    } catch (ignored) { return null; }
   };
   const fetchOriginal = window.fetch.bind(window);
   window.fetch = (input, init) => {
     if (input !== endpoint) return fetchOriginal(input, init);
-    const body = sanitize(init?.body);
+    const body = sanitize((init && init.body));
     if (!body) return Promise.resolve(new Response(null, { status: 204 }));
     return fetchOriginal(input, { ...init, body, referrerPolicy: "no-referrer" });
   };
