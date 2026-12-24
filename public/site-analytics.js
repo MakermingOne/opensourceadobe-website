@@ -23,6 +23,7 @@
     catch (ignored) { return false; }
   };
   let lastSentPage;
+  const partnerEvents = new Set(['partner_form_view', 'partner_form_start', 'partner_duplicate', 'partner_limited', 'partner_submit_error', 'partner_category_image', 'partner_category_pdf', 'sponsor_submit', 'editorial_submit', 'partner_pricing_view', 'partner_terms_view', 'partner_entry_footer', 'partner_entry_contact', 'partner_entry_pricing', 'partner_price_click', 'partner_terms_click', 'partner_contact_click', 'partner_invalid_name', 'partner_invalid_email', 'partner_invalid_url', 'partner_invalid_tagline', 'partner_invalid_consent', 'partner_invalid_terms', 'partner_status_review', 'partner_status_approved', 'partner_status_checkout', 'partner_status_live', 'partner_status_declined', 'partner_status_expired', 'partner_status_reversed', 'partner_status_editorial']);
   const sanitizeGA = (url, body = '') => {
     if (!enabled || window.self !== window.top) return null;
     const base = new URL(url);
@@ -44,7 +45,7 @@
       const params = new URLSearchParams(base.search);
       for (const [key, value] of new URLSearchParams(line)) params.set(key, value);
       safe(params);
-      if (!['page_view', 'contact_email_click', 'tutorial_source_download', 'editorial_selected', 'sponsor_selected', 'sponsor_applied', 'editorial_applied', 'sponsor_checkout', 'sponsor_redirect', 'sponsor_failed', 'purchase', 'scroll', 'user_engagement'].includes(params.get('en'))) continue;
+      if (!partnerEvents.has(params.get('en')) && !['page_view', 'contact_email_click', 'tutorial_source_download', 'editorial_selected', 'sponsor_selected', 'sponsor_applied', 'editorial_applied', 'sponsor_checkout', 'sponsor_redirect', 'sponsor_failed', 'purchase', 'scroll', 'user_engagement'].includes(params.get('en'))) continue;
       if (params.get('en') === 'purchase' && !params.has('ep.transaction_id')) continue;
       if (params.get('en') === 'page_view') {
         const path = params.get('dl');
@@ -153,6 +154,26 @@
       }
     },
   };
+  // Fixed labels only. Ignore external destinations, form values and private status links.
+  if (document.addEventListener) document.addEventListener('click', (e) => {
+    if(!enabled || window.self !== window.top || !window.gtag) return;
+    const link=e.target.closest && e.target.closest('a[href]');
+    if(!link)return;
+    const here=location.pathname;
+    let name;
+    if(link.protocol==='mailto:' && here.startsWith('/partners/'))name='partner_contact_click';
+    else if(link.origin===location.origin){
+      if(link.pathname==='/partners/')name=link.closest('.partner-links') && link.closest('footer') ? 'partner_entry_footer' :
+        here==='/contact/' ? 'partner_entry_contact' : here==='/partners/pricing/' ? 'partner_entry_pricing' : '';
+      if(link.pathname==='/partners/pricing/')name='partner_price_click';
+      if(link.pathname==='/partners/terms/')name='partner_terms_click';
+    }
+    if(name)window.gtag('event',name);
+  },true);
   start();
+  if(enabled && window.self===window.top && window.gtag){
+    if(location.pathname==='/partners/pricing/')window.gtag('event','partner_pricing_view');
+    if(location.pathname==='/partners/terms/')window.gtag('event','partner_terms_view');
+  }
   window.dispatchEvent(new Event('site-privacy-change'));
 })();

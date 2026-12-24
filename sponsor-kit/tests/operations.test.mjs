@@ -107,7 +107,13 @@ test('production receipt only once after confirmed delivery and opt-in', async (
   const receipt = async (analytics = true) =>
     (await post('receipt', { analytics }, { 'x-application-key': token })).json();
   assert.deepEqual(await receipt(), {});
-  await run(env.DB, "UPDATE applications SET status='live',ends=unixepoch()+500 WHERE id=?", id);
+  await run(
+    env.DB,
+    "UPDATE applications SET status='live',order_id='paid',ends=unixepoch()+500 WHERE id=?",
+    id,
+  );
+  assert.deepEqual(await receipt(), {});
+  await run(env.DB, "INSERT INTO events VALUES('order.completed','ev',?,'paid',unixepoch())", id);
   assert.deepEqual(await receipt(false), {});
   const sale = await receipt();
   assert.match(sale.transaction, /^[a-f0-9]{64}$/);
@@ -133,4 +139,51 @@ test('real UI pages inject analytics once, use no-store and contain no account s
     if (path === 'pricing/') assert.match(html, /\$9\.90 USD/);
     if (path === 'terms/') assert.match(html, /Cancellations and refunds/);
   }
+});
+
+test('only verified live sponsor payments can be sent, retries share a transaction, browser cannot duplicate', async (t) => {
+  const { attribute, flush } = await import('../src/measurement.mjs');
+  const { env, apply, post } = setup(t);
+  Object.assign(env, { GA_ID: 'G-EXAMPLE', GA_API_SECRET: 'dummy' });
+  const { id, token } = await (await apply()).json();
+  const now = Math.floor(Date.now() / 1000);
+  const row = { id, status: 'approved', deadline: now + 3600, kind: 'sponsored' };
+  const info = { client: '123.1712345678', session: String(now), consent: true };
+  const lookup = () => one(env.DB, 'SELECT 1 FROM ga_checkout WHERE app=?', id);
+  await attribute({ ...env, MODE: 'sandbox' }, row, info, now);
+  assert.ok(!(await lookup()));
+  await attribute(env, row, info, now);
+  assert.ok(await lookup());
+  await attribute(env, row, { ...info, consent: false }, now);
+  assert.ok(!(await lookup()));
+  await attribute(env, row, { ...info, client: 'x@example.net' }, now);
+  assert.ok(!(await lookup()));
+  await attribute(env, row, info, now);
+  const sent = [];
+  const deliverMock = async (url, req) => {
+    sent.push(JSON.parse(req.body));
+    return new Response(null, { status: sent.length === 1 ? 503 : 204 });
+  };
+  await run(
+    env.DB,
+    "UPDATE applications SET status='live',starts=?,ends=?,order_id='test-order' WHERE id=?",
+    now,
+    now + 2000,
+    id,
+  );
+  await flush(env, now, deliverMock);
+  assert.equal(sent.length, 0);
+  await run(env.DB, "INSERT INTO events VALUES('order.completed','ev',?,'test-order',?)", id, now);
+  const receipt = async () =>
+    (await post('receipt', { analytics: true }, { 'x-application-key': token })).json();
+  assert.deepEqual(await receipt(), {});
+  for (const offset of [0, 60, 901, 1900]) await flush(env, now + offset, deliverMock);
+  assert.equal(sent.length, 2);
+  assert.deepEqual(sent[0], sent[1]);
+  assert.equal(sent[0].events[0].name, 'purchase');
+  assert.match(sent[0].events[0].params.transaction_id, /^[a-f0-9]{64}$/);
+  assert.equal(sent[0].events[0].params.value, 9.9);
+  assert.doesNotMatch(JSON.stringify(sent), /example.net|test-order|Editor|dummy/);
+  assert.ok(!(await lookup()));
+  assert.deepEqual(await receipt(), {});
 });

@@ -6,6 +6,7 @@ export function memoryDB(path = ':memory:') {
   const db = new DatabaseSync(path);
   db.exec(readFileSync(new URL('../migrations/0001.sql', import.meta.url), 'utf8'));
   db.exec(readFileSync(new URL('../migrations/0002.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../migrations/0003.sql', import.meta.url), 'utf8'));
   function prepare(sql, args = []) {
     const q = db.prepare(sql);
     return {

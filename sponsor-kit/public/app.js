@@ -13,9 +13,54 @@ const flash = (e) => {
   by('message').scrollIntoView({ block: 'center' });
 };
 let site;
+function allowed() {
+  return (
+    !site?.sandbox &&
+    !site?.simulation &&
+    window.sitePrivacy?.get() === 'accepted' &&
+    window.self === window.top &&
+    !!window.gtag &&
+    !window._gaUserPrefs?.ioo?.() &&
+    !document.getElementById('__gaOptOutExtension')
+  );
+}
 function track(event, extra = {}) {
-  if (window.sitePrivacy?.get() === 'accepted' && window.self === window.top)
-    window.gtag?.('event', event, extra);
+  try {
+    if (allowed()) window.gtag('event', event, extra);
+  } catch {
+    /* Analytics must never interrupt the form. */
+  }
+}
+function leaving(event) {
+  return new Promise((resolve) => {
+    const timeout = setTimeout(resolve, 350);
+    track(event, {
+      event_timeout: 300,
+      event_callback: () => {
+        clearTimeout(timeout);
+        resolve();
+      },
+    });
+  });
+}
+async function measurement() {
+  try {
+    if (!allowed()) return;
+    const id = document.querySelector('script[data-ga-id]')?.dataset.gaId;
+    if (!id || window['ga-disable-' + id]) return;
+    const read = (field) =>
+      new Promise((resolve) => {
+        const timeout = setTimeout(resolve, 450);
+        window.gtag('get', id, field, (x) => {
+          clearTimeout(timeout);
+          resolve(String(x));
+        });
+      });
+    const [client, session] = await Promise.all([read('client_id'), read('session_id')]);
+    if (allowed() && client && session) return { client, session, consent: true };
+  } catch {
+    /* Payment is independent of measurement. */
+  }
 }
 let signIn = '';
 if (location.pathname === root + 'admin/' && location.hash) {
@@ -61,7 +106,7 @@ async function api(path, input) {
     input ? { headers, method: 'POST', body: JSON.stringify(input) } : {},
   );
   const result = await response.json();
-  if (!response.ok) throw Error(result.error);
+  if (!response.ok) throw Object.assign(Error(result.error), { status: response.status });
   return result;
 }
 function application() {
@@ -99,24 +144,56 @@ function application() {
       : 'We check how your tool fits our guides. Editorial suggestions are free and never affect paid placements.';
     by('send').textContent = sponsor ? 'Request a placement →' : 'Submit for review →';
   }
-  form.oninput = update;
+  track('partner_form_view');
+  const seen = new Set();
+  function once(name) {
+    if (!seen.has(name)) {
+      seen.add(name);
+      track(name);
+    }
+  }
+  form.oninput = (e) => {
+    update();
+    if (['url', 'name', 'email', 'pricing', 'tagline', 'category'].includes(e.target.name))
+      once('partner_form_start');
+  };
+  form.addEventListener(
+    'invalid',
+    (e) => {
+      if (['url', 'name', 'email', 'tagline', 'consent', 'acceptTerms'].includes(e.target.name))
+        once('partner_invalid_' + (e.target.name === 'acceptTerms' ? 'terms' : e.target.name));
+    },
+    true,
+  );
+
   form.onchange = (e) => {
+    if (e.target.name === 'category' && ['pdf', 'image'].includes(f.category.value))
+      track('partner_category_' + f.category.value);
     if (e.target.name === 'kind')
       track(e.target.value === 'sponsored' ? 'sponsor_selected' : 'editorial_selected');
   };
   update();
   form.onsubmit = async (e) => {
     e.preventDefault();
+    if (by('send').disabled) return;
     by('send').disabled = true;
+    track(f.kind.value === 'sponsored' ? 'sponsor_submit' : 'editorial_submit');
     try {
       const data = Object.fromEntries(new FormData(form));
       data.consent = f.consent.checked;
       data.acceptTerms = f.acceptTerms.checked;
       const result = await api('apply', data);
-      track(data.kind === 'sponsored' ? 'sponsor_applied' : 'editorial_applied');
+      await leaving(data.kind === 'sponsored' ? 'sponsor_applied' : 'editorial_applied');
       sessionStorage.setItem('partner-request', result.token);
       window.location.href = new URL(root + 'status/', location.origin).href;
     } catch (err) {
+      track(
+        err.status === 409
+          ? 'partner_duplicate'
+          : err.status === 429
+            ? 'partner_limited'
+            : 'partner_submit_error',
+      );
       by('notice').textContent = err.message;
       by('send').disabled = false;
     }
@@ -175,6 +252,12 @@ async function status() {
     box = by('status-body');
   box.replaceChildren();
   const buttons = detail(box, row, false);
+  if (
+    ['review', 'approved', 'checkout', 'live', 'declined', 'expired', 'reversed', 'editorial'].includes(
+      row.status,
+    )
+  )
+    track('partner_status_' + row.status);
   if (site.payments && ['approved', 'checkout'].includes(row.status)) {
     if (site.simulation && row.status === 'checkout')
       action(buttons, 'Simulate successful payment', async () => {
@@ -184,23 +267,20 @@ async function status() {
     else
       action(buttons, site.simulation ? 'Start test checkout' : 'Pay ' + money(row.price), async () => {
         track('sponsor_checkout');
-        const result = await api('checkout', {}).catch((e) => {
+        const result = await api('checkout', { measurement: await measurement() }).catch((e) => {
           track('sponsor_failed');
           throw e;
         });
-        track('sponsor_redirect');
+        if (!site.simulation && new URL(result.url).origin !== 'https://pancake.waffo.ai') {
+          track('sponsor_failed');
+          throw Error('Checkout is unavailable.');
+        }
+        await leaving('sponsor_redirect');
         if (site.simulation) await status();
         else location.assign(result.url);
       });
   }
-  if (
-    !site.simulation &&
-    !site.sandbox &&
-    row.status === 'live' &&
-    window.sitePrivacy?.get() === 'accepted' &&
-    window.top === window.self &&
-    window.gtag
-  ) {
+  if (row.status === 'live' && allowed()) {
     const receipt = await api('receipt', { analytics: true }).catch(() => ({}));
     if (receipt.transaction)
       track('purchase', {

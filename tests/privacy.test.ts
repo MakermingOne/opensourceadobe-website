@@ -105,3 +105,12 @@ it('strips unknown data from sponsorship events and accepts only opaque transact
   expect(b.sent[1]).toContain('epn.value=9.9');
   expect(b.sent.join(' ')).not.toContain('private');
 });
+
+it('permits only named partner events and drops submitted values and status fragments', async () => {
+  const { window, sent } = browser();
+  for (const name of ['partner_form_view', 'sponsor_selected', 'sponsor_applied', 'sponsor_checkout', 'sponsor_redirect', 'partner_invalid_email', 'partner_unknown']) {
+    await window.fetch('https://www.google-analytics.com/g/collect?tid=G-KRT8VCTFXX&en=' + name + '&ep.email=private@example.com&dl=https%3A%2F%2Fopensourceadobe.com%2Fpartners%2Fstatus%2F%23secret');
+  }
+  expect(sent).toHaveLength(6);
+  expect(sent.join(' ')).not.toMatch(/private|secret|unknown|ep\.email/);
+});

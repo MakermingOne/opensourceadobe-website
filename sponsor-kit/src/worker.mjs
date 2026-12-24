@@ -1,3 +1,4 @@
+import { attribute, flush, enabled as gaEnabled } from './measurement.mjs';
 import { publicCopy } from './pages.mjs';
 import { checkSite, root, local } from './config.mjs';
 import { stmt, one, all, run, expire, record } from './ledger.mjs';
@@ -97,11 +98,7 @@ async function application(db, site, input, now, env) {
     site.currency,
     site.days,
   );
-  requireThat(
-    result?.id === id,
-    409,
-    'This website already has an open submission in that category.',
-  );
+  requireThat(result?.id === id, 409, 'This website already has an open submission in that category.');
   return json({ id, token }, 201);
 }
 function paymentsReady(env) {
@@ -150,11 +147,7 @@ async function moderate(db, site, input, now, env) {
       id,
     );
   }
-  requireThat(
-    change?.id === id,
-    409,
-    'Spot already reserved or request changed. Refresh the queue.',
-  );
+  requireThat(change?.id === id, 409, 'Spot already reserved or request changed. Refresh the queue.');
   await run(
     db,
     'INSERT INTO audit(actor,app,action,at) VALUES(?,?,?,?)',
@@ -406,7 +399,16 @@ async function router(request, env, simulate) {
   requireThat(row, 404, 'Application not found.');
   if (path === 'api/receipt') {
     if (env.MODE !== 'prod' || row.status !== 'live' || input.analytics !== true) return json({});
-    const claimed = await run(db, 'INSERT OR IGNORE INTO purchases VALUES(?,?)', row.id, now);
+    if (gaEnabled(env) && (await one(db, 'SELECT 1 FROM ga_checkout WHERE app=?', row.id)))
+      return json({});
+    const claimed = await run(
+      db,
+      `INSERT OR IGNORE INTO purchases
+      SELECT a.id,? FROM applications a JOIN events e ON a.id=e.app AND a.order_id=e.order_id
+      WHERE a.id=? AND a.status='live' AND e.kind='order.completed'`,
+      now,
+      row.id,
+    );
     return json(
       claimed.meta.changes ? { transaction: await hash('sponsor|' + row.id), amount: row.price } : {},
     );
@@ -420,7 +422,13 @@ async function router(request, env, simulate) {
     );
     return json(row);
   }
-  if (path === 'api/checkout') return checkout(db, row, env, url.origin, now, simulation);
+  if (path === 'api/checkout') {
+    if (paymentsReady(env))
+      await attribute(env, row, input.measurement, now).catch(() =>
+        console.error({ event: 'attribution_unavailable' }),
+      );
+    return checkout(db, row, env, url.origin, now, simulation);
+  }
   if (simulation && path === 'api/simulate') {
     requireThat(['checkout', 'live'].includes(row.status), 409);
     return simulate(db, row.id, env, now);
@@ -442,6 +450,13 @@ export function handler(simulate) {
         );
         if (ctx?.waitUntil) ctx.waitUntil(job);
         else await job;
+      }
+      if (result.ok && new URL(request.url).pathname.endsWith('/api/webhook') && gaEnabled(env)) {
+        const task = flush(env, Math.floor(Date.now() / 1000)).catch(() =>
+          console.error({ event: 'analytics_queue_failed' }),
+        );
+        if (ctx?.waitUntil) ctx.waitUntil(task);
+        else await task;
       }
       return result;
     } catch (err) {
@@ -465,6 +480,7 @@ const worker = {
     await expire(env.DB, now);
     await deliver(env, now);
     await cleanup(env.DB, now);
+    await flush(env, now);
     await stmt(env.DB, 'DELETE FROM limits WHERE until_time<?', now).run();
   },
 };
