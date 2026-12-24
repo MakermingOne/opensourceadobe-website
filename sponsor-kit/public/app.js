@@ -145,6 +145,10 @@ function application() {
     by('send').textContent = sponsor ? 'Request a placement →' : 'Submit for review →';
   }
   track('partner_form_view');
+  if (new URLSearchParams(location.search).get('kind') === 'sponsored') {
+    f.kind.value = 'sponsored';
+    track('sponsor_selected');
+  }
   const seen = new Set();
   function once(name) {
     if (!seen.has(name)) {
@@ -361,8 +365,6 @@ async function list() {
 }
 async function start() {
   site = await api('site');
-  by('brand').textContent = site.name;
-  if (!site.simulation) by('brand').href = site.origin;
   by('footer').textContent = site.name + ' / ' + site.support;
   if (site.sandbox) {
     show('demo');

@@ -52,8 +52,11 @@ for (const width of [375, 768, 1024, 1280]) {
     const footer = page.getByRole("contentinfo");
     const nav = footer.getByRole("navigation", { name: "Footer navigation" });
     await footer.scrollIntoViewIfNeeded();
-    await expect(nav.getByRole("heading", { level: 2 })).toHaveText(["Apps & downloads", "Compare & learn", "Updates & site"]);
-    await expect(nav.getByRole("link")).toHaveCount(13);
+    await expect(nav.getByRole("heading", { level: 2 })).toHaveText(["Apps & downloads", "Compare & learn", "Updates & site", "Sponsorship"]);
+    await expect(nav.getByRole("link")).toHaveCount(17);
+    await expect(footer).not.toContainText("Evidence before enthusiasm.");
+    await expect(footer.locator('a[href*="findly.tools"]')).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: "Sponsor a tool", exact: true })).toHaveAttribute("href", "https://opensourceadobe.com/partners/?kind=sponsored");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     if (width >= 1024) {
       expect((await footer.boundingBox())!.height).toBeLessThan(400);
@@ -68,7 +71,10 @@ for (const width of [375, 768, 1024, 1280]) {
     await expect(privacy).toBeFocused();
     await expect(privacy).toHaveCSS("outline-style", "solid");
     const urls = await nav.getByRole("link").evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
-    for (const url of urls) expect((await request.get(url)).ok(), url).toBe(true);
+    // The separate sponsorship Worker is not served by the static preview.
+    const partners = urls.filter((url) => url.startsWith("https://opensourceadobe.com/partners/"));
+    expect(partners.map((url) => new URL(url).pathname)).toEqual(["/partners/", "/partners/pricing/", "/partners/terms/", "/partners/"]);
+    for (const url of urls.filter((url) => !partners.includes(url))) expect((await request.get(url)).ok(), url).toBe(true);
   });
 }
 

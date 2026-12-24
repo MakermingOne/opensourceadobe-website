@@ -129,12 +129,17 @@ test('real UI pages inject analytics once, use no-store and contain no account s
       fetch: () => new Response(readFileSync(new URL('../public/index.html', import.meta.url))),
     },
   });
+  env.SITE = { ...env.SITE, name: 'OpenSourceAdobe' };
   for (const path of ['', 'pricing/', 'terms/', 'admin/', 'status/']) {
     const response = await worker.fetch(new Request(env.SITE.origin + '/partners/' + path), env);
     const html = await response.text();
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('cache-control'), 'no-store');
     assert.equal(html.split('site-analytics.js').length, 2);
+    assert.ok(html.includes('id="brand" href="/"'));
+    assert.ok(html.includes('OpenSource<span>Adobe</span>'));
+    assert.ok(html.includes('href="/partners/?kind=sponsored">Sponsor a tool</a>'));
+    assert.match(response.headers.get('content-security-policy'), /font-src 'self'/);
     assert.ok(!html.includes(env.LINK_SECRET) && !html.includes(env.OWNER));
     if (path === 'pricing/') assert.match(html, /\$9\.90 USD/);
     if (path === 'terms/') assert.match(html, /Cancellations and refunds/);

@@ -1,5 +1,5 @@
 import { attribute, flush, enabled as gaEnabled } from './measurement.mjs';
-import { publicCopy } from './pages.mjs';
+import { brandLink, publicCopy } from './pages.mjs';
 import { checkSite, root, local } from './config.mjs';
 import { stmt, one, all, run, expire, record } from './ledger.mjs';
 import { openSession, parseEvent, getOrder, credentials, paid, reversed } from './waffo.mjs';
@@ -266,6 +266,7 @@ async function router(request, env, simulate) {
           'pricing/': 'Sponsorship pricing',
         }[path] || 'Partners';
       content = content
+        .replace('<!--brand-->', () => brandLink(site, simulation))
         .replace(
           'Tool submissions</title>',
           title + ' | ' + site.name.replaceAll('&', '&amp;').replaceAll('<', '&lt;') + '</title>',
@@ -284,7 +285,7 @@ async function router(request, env, simulate) {
         'referrer-policy': 'no-referrer',
         'x-content-type-options': 'nosniff',
         'content-security-policy':
-          "default-src 'none'; style-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.pvuv.ai; connect-src 'self' https://*.google-analytics.com https://in.pvuv.ai; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+          "default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.pvuv.ai; connect-src 'self' https://*.google-analytics.com https://in.pvuv.ai; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
       },
     });
   }

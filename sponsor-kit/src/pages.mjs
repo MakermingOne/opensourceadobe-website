@@ -4,6 +4,13 @@ const esc = (v) =>
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
+export function brandLink(site, preview) {
+  const mark = site.name === 'OpenSourceAdobe'
+    ? '<span class="wordmark">OpenSource<span>Adobe</span></span>'
+    : esc(site.name);
+  return `<a id="brand" href="${preview ? '/partners/' : '/'}" aria-label="${esc(site.name)} home">${mark}</a>`;
+}
+
 export function publicCopy(site, path, env) {
   if (!['', 'pricing/', 'terms/'].includes(path)) return '';
   const name = esc(site.name),

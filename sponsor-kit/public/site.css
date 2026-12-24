@@ -41,6 +41,22 @@ header .bar {
   letter-spacing: -1.1px;
   font-weight: 850;
 }
+@font-face {
+  font-family: Archivo;
+  src: url('/fonts/archivo-latin-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+#brand .wordmark {
+  display: block;
+  white-space: nowrap;
+  font: 750 1.05rem/1.65 Archivo, Arial, sans-serif;
+  letter-spacing: -0.03em;
+  color: #0b0d12;
+}
+#brand .wordmark span {
+  color: #285fdc;
+}
 .bar,
 footer,
 nav,

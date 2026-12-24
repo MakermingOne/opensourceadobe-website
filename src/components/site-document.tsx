@@ -11,7 +11,7 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { locales, type Locale } from "@/i18n/config";
 
 const archivo = localFont({
-  src: "../assets/fonts/archivo-latin-variable.woff2",
+  src: "../../public/fonts/archivo-latin-variable.woff2",
   variable: "--font-archivo",
   display: "swap",
   preload: true,

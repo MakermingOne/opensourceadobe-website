@@ -14,15 +14,6 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
         <div className="footer-brand">
           <p className="wordmark wordmark--footer">OpenSource<span>Adobe</span></p>
           <p className="footer-note">{copy.footerNote}</p>
-          <a className="footer-findly" href="https://findly.tools/open-source-adobe?utm_source=open-source-adobe" target="_blank" rel="noopener noreferrer">
-            {/* Official Findly embed: the link must stay on findly.tools so listing verification can see it. */}
-            Featured on Findly.tools<span aria-hidden="true"> ↗</span>
-          </a>
-          <div className="partner-links" lang="en">
-            <a href="https://opensourceadobe.com/partners/">Submit a tool</a>
-            <a href="https://opensourceadobe.com/partners/pricing/">Sponsorship pricing</a>
-            <a href="https://opensourceadobe.com/partners/terms/">Terms &amp; refunds</a>
-          </div>
         </div>
         <nav aria-label={copy.footerNav} className="footer-links">
           {footerGroups.map((group, index) => <div className="footer-link-group" key={group.title}>
@@ -31,10 +22,18 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
               {link.href.endsWith(".xml") ? <a href={link.href}>{link.label}</a> : <Link href={localizedPaths(locale).includes(link.href) ? localePath(locale, link.href) : link.href}>{link.label}</Link>}
             </li>)}</ul>
           </div>)}
+          <div className="footer-link-group partner-links" lang="en">
+            <h2 id="footer-sponsorship">Sponsorship</h2>
+            <ul aria-labelledby="footer-sponsorship">
+              <li><a href="https://opensourceadobe.com/partners/?kind=sponsored">Sponsor a tool</a></li>
+              <li><a href="https://opensourceadobe.com/partners/pricing/">Sponsorship pricing</a></li>
+              <li><a href="https://opensourceadobe.com/partners/terms/">Terms &amp; refunds</a></li>
+              <li><a href="https://opensourceadobe.com/partners/">Submit a tool</a></li>
+            </ul>
+          </div>
         </nav>
         <div className="footer-meta">
           {locale !== "en" ? <nav aria-label="About this site (English)"><Link href="/about/">About (English)</Link>{" · "}<Link href="/contact/">Contact (English)</Link>{" · "}<Link href="/privacy/">Privacy (English)</Link>{" · "}<Link href="/disclaimer/">Disclaimer (English)</Link></nav> : null}
-          <span>{copy.evidence}</span>
           <FooterUpdatedDate dates={pageUpdateDates()} label={copy.updated} />
         </div>
       </div>
