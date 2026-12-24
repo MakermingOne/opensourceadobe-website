@@ -47,7 +47,7 @@ test("GitHub FAQ and license evidence agree with visible release data", async ({
   await faqs.nth(1).locator("summary").click();
   await expect(faqs.nth(1)).toContainText("PhotoCraft 0.24.6");
   await expect(faqs.nth(1)).toContainText("2026-12-10");
-  const table = page.getByRole("table", { name: /The 13 Crafting Apps/ });
+  const table = page.getByRole("table", { name: /repositories, platforms and release snapshot/i });
   await expect(table.locator("tbody tr")).toHaveCount(13);
   await expect(table.locator('a[href$="LICENSE-MIT"]')).toHaveCount(13);
   await expect(table.locator('a[href$="LICENSE-APACHE"]')).toHaveCount(13);

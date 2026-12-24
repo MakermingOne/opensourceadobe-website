@@ -42,7 +42,7 @@ for (const route of ["/", "/apps/"]) {
 
 test("GitHub repository table matches the workflow decision table", async ({ page }) => {
   await page.goto("/github/");
-  const table = page.getByRole("table", { name: /The 13 Crafting Apps/ });
+  const table = page.getByRole("table", { name: /repositories, platforms and release snapshot/i });
   for (const [name, counterpart] of counterparts) {
     const row = table.getByRole("row").filter({ has: page.getByRole("cell", { name, exact: true }) });
     await expect(row.getByRole("cell").nth(1)).toHaveText(`Beyond Adobe (vs ${counterpart})`);
