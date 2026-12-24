@@ -20,6 +20,7 @@ export const publishedRoutes = [
   "/vs/photopea-vs-photoshop/",
   "/download/",
   "/tutorials/",
+  "/tutorials/stencilcraft-svg/",
   "/tutorials/photocraft-data-sets/",
   "/tutorials/anicraft-vector-animation/",
   "/tutorials/hyperframes-title-template/",

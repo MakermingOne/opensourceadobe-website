@@ -1,4 +1,4 @@
-// Asset names and sizes verified against official GitHub releases on 2026-12-16.
+// The check date for each set of official GitHub assets appears below.
 // Do not construct filenames for packages that have not been checked.
 export const officialDownloads = {
   "photocraft": {
@@ -127,102 +127,102 @@ export const officialDownloads = {
     ]
   },
   "effectcraft": {
-    "version": "0.26.0",
-    "publishedAt": "2026-11-29T09:09:26Z",
-    "checkedAt": "2026-12-16",
+    "version": "0.27.0",
+    "publishedAt": "2026-12-20T14:17:33Z",
+    "checkedAt": "2026-12-24",
     "packages": [
       {
         "platform": "Windows x64",
         "description": "MSI installer · 64-bit Intel / AMD PCs",
-        "filename": "effectcraft-0.26.0-windows-x64.msi",
-        "sizeBytes": 79441920
+        "filename": "effectcraft-0.27.0-windows-x64.msi",
+        "sizeBytes": 92237824
       },
       {
         "platform": "macOS",
         "description": "Universal DMG · Apple silicon and Intel Macs",
-        "filename": "effectcraft-0.26.0-macos-universal.dmg",
-        "sizeBytes": 102578691
+        "filename": "effectcraft-0.27.0-macos-universal.dmg",
+        "sizeBytes": 230952645
       },
       {
         "platform": "Linux x86_64",
         "description": "AppImage · 64-bit Intel / AMD systems",
-        "filename": "effectcraft-0.26.0-linux-x86_64.AppImage",
-        "sizeBytes": 93252088
+        "filename": "effectcraft-0.27.0-linux-x86_64.AppImage",
+        "sizeBytes": 107383288
       }
     ]
   },
   "designcraft": {
-    "version": "0.22.0",
-    "publishedAt": "2026-11-28T21:18:29Z",
-    "checkedAt": "2026-12-16",
+    "version": "0.23.0",
+    "publishedAt": "2026-12-20T02:06:11Z",
+    "checkedAt": "2026-12-24",
     "packages": [
       {
         "platform": "Windows x64",
         "description": "MSI installer · 64-bit Intel / AMD PCs",
-        "filename": "designcraft-0.22.0-windows-x64.msi",
-        "sizeBytes": 108568576
+        "filename": "designcraft-0.23.0-windows-x64.msi",
+        "sizeBytes": 146006016
       },
       {
         "platform": "macOS",
         "description": "Universal DMG · Apple silicon and Intel Macs",
-        "filename": "designcraft-0.22.0-macos-universal.dmg",
-        "sizeBytes": 277520533
+        "filename": "designcraft-0.23.0-macos-universal.dmg",
+        "sizeBytes": 371268637
       },
       {
         "platform": "Linux x86_64",
         "description": "AppImage · 64-bit Intel / AMD systems",
-        "filename": "designcraft-0.22.0-linux-x86_64.AppImage",
-        "sizeBytes": 130800120
+        "filename": "designcraft-0.23.0-linux-x86_64.AppImage",
+        "sizeBytes": 171928056
       }
     ]
   },
   "figcraft": {
-    "version": "0.20.0",
-    "publishedAt": "2026-12-06T15:13:54Z",
-    "checkedAt": "2026-12-16",
+    "version": "0.21.0",
+    "publishedAt": "2026-12-16T13:18:18Z",
+    "checkedAt": "2026-12-24",
     "packages": [
       {
         "platform": "Windows x64",
         "description": "MSI installer · 64-bit Intel / AMD PCs",
-        "filename": "figcraft-0.20.0-windows-x64.msi",
-        "sizeBytes": 101314560
+        "filename": "figcraft-0.21.0-windows-x64.msi",
+        "sizeBytes": 114995200
       },
       {
         "platform": "macOS",
         "description": "Universal DMG · Apple silicon and Intel Macs",
-        "filename": "figcraft-0.20.0-macos-universal.dmg",
-        "sizeBytes": 253097970
+        "filename": "figcraft-0.21.0-macos-universal.dmg",
+        "sizeBytes": 289009111
       },
       {
         "platform": "Linux x86_64",
         "description": "AppImage · 64-bit Intel / AMD systems",
-        "filename": "figcraft-0.20.0-linux-x86_64.AppImage",
-        "sizeBytes": 118143480
+        "filename": "figcraft-0.21.0-linux-x86_64.AppImage",
+        "sizeBytes": 134646264
       }
     ]
   },
   "wordcraft": {
-    "version": "0.21.0",
-    "publishedAt": "2026-12-09T14:37:43Z",
-    "checkedAt": "2026-12-16",
+    "version": "0.22.0",
+    "publishedAt": "2026-12-23T18:06:07Z",
+    "checkedAt": "2026-12-24",
     "packages": [
       {
         "platform": "Windows x64",
         "description": "MSI installer · 64-bit Intel / AMD PCs",
-        "filename": "wordcraft-0.21.0-windows-x64.msi",
-        "sizeBytes": 136224768
+        "filename": "wordcraft-0.22.0-windows-x64.msi",
+        "sizeBytes": 139055104
       },
       {
         "platform": "macOS",
         "description": "Universal DMG · Apple silicon and Intel Macs",
-        "filename": "wordcraft-0.21.0-macos-universal.dmg",
-        "sizeBytes": 352929542
+        "filename": "wordcraft-0.22.0-macos-universal.dmg",
+        "sizeBytes": 361799297
       },
       {
         "platform": "Linux x86_64",
         "description": "AppImage · 64-bit Intel / AMD systems",
-        "filename": "wordcraft-0.21.0-linux-x86_64.AppImage",
-        "sizeBytes": 161446392
+        "filename": "wordcraft-0.22.0-linux-x86_64.AppImage",
+        "sizeBytes": 165616120
       }
     ]
   },
@@ -277,27 +277,27 @@ export const officialDownloads = {
     ]
   },
   "cadcraft": {
-    "version": "0.21.0",
-    "publishedAt": "2026-11-28T21:31:59Z",
-    "checkedAt": "2026-12-16",
+    "version": "0.22.1",
+    "publishedAt": "2026-12-17T08:05:23Z",
+    "checkedAt": "2026-12-24",
     "packages": [
       {
         "platform": "Windows x64",
         "description": "MSI installer · 64-bit Intel / AMD PCs",
-        "filename": "cadcraft-0.21.0-windows-x64.msi",
-        "sizeBytes": 71856128
+        "filename": "cadcraft-0.22.1-windows-x64.msi",
+        "sizeBytes": 75808768
       },
       {
         "platform": "macOS",
         "description": "Universal DMG · Apple silicon and Intel Macs",
-        "filename": "cadcraft-0.21.0-macos-universal.dmg",
-        "sizeBytes": 109605795
+        "filename": "cadcraft-0.22.1-macos-universal.dmg",
+        "sizeBytes": 193694086
       },
       {
         "platform": "Linux x86_64",
         "description": "AppImage · 64-bit Intel / AMD systems",
-        "filename": "cadcraft-0.21.0-linux-x86_64.AppImage",
-        "sizeBytes": 85723640
+        "filename": "cadcraft-0.22.1-linux-x86_64.AppImage",
+        "sizeBytes": 91171320
       }
     ]
   },

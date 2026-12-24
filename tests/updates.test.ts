@@ -7,8 +7,22 @@ import { sourcesById } from "@/content/sources";
 import { pageUpdatedAt } from "@/content/page-dates";
 
 describe("dated development journal", () => {
-  it("keeps exactly one brief for every calendar day, through December 16", () => {
-    expect(latestUpdateDate).toBe("2026-12-16");
+  it("preserves the daily archive through December 16 and groups subsequent events by Beijing date", () => {
+    expect(latestUpdateDate).toBe("2026-12-24");
+    const batch = updatesForApp().filter(entry => entry.publishedDate === "2026-12-24");
+    const releases = batch.filter(entry => entry.kind === "Official release");
+    expect(new Set(releases.map(entry => entry.sourceUrl)).size).toBe(12);
+    expect(releases).toHaveLength(12);
+    const beijing = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" });
+    for (const entry of batch) {
+      expect(entry.checkedDate).toBe("2026-12-24");
+      expect(entry.eventDate).toBe(entry.eventPublishedAt!.slice(0, 10));
+      expect(beijing.format(new Date(entry.eventPublishedAt!))).toBe(entry.date);
+    }
+    const amended = dailyUpdates.find(issue => issue.date === "2026-12-16")!;
+    expect(amended.publishedDate).toBe("2026-12-16");
+    expect(amended.modifiedDate).toBe("2026-12-24");
+    expect(amended.entries.find(entry => entry.id === "photocraft-switching-from-cs6")?.checkedDate).toBe("2026-12-16");
     const dates = dailyUpdates.map((issue) => issue.date);
     expect(new Set(dates).size).toBe(dates.length);
     for (let day = 13; day <= 31; day++) expect(dates).toContain(`2026-10-${day}`);

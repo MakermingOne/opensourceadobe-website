@@ -13,6 +13,18 @@ export const aniCraftBeginnerGuide: SourceRecord = {
 const sourceInput: SourceRecord[] = [
   aniCraftBeginnerGuide,
   {
+    id: "wordcraft-citations", type: "official-page",
+    title: "WordCraft desktop citations and Zotero requirements",
+    url: "https://craft.wiki/apps/wordcraft/citations/",
+    accessedAt: "2026-12-24",
+  },
+  {
+    id: "wordcraft-defaults", type: "official-page",
+    title: "Set up a new WordCraft document",
+    url: "https://craft.wiki/apps/wordcraft/default-new-document/",
+    accessedAt: "2026-12-24",
+  },
+  {
     id: "artcraft-release-0411",
     type: "official-repository",
     title: "ArtCraft Studio v0.41.1 release and assets",
@@ -150,7 +162,7 @@ const sourceInput: SourceRecord[] = [
     type: "official-page",
     title: "Crafting Apps: open-source creative tools — ArtCraft",
     url: "https://getartcraft.com/apps",
-    accessedAt: "2026-12-16",
+    accessedAt: "2026-12-24",
   },
   {
     id: "artcraft-pricing-official",

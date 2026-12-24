@@ -495,7 +495,7 @@ article.updates-shell .page-intro h1 { font-size: clamp(2.125rem, 3.7vw, 3.25rem
 .faq-list summary::-webkit-details-marker { display: none; }
 .faq-list summary::after { position: absolute; right: 4px; top: 24px; color: var(--accent); content: "+"; font-family: var(--font-mono); }
 .faq-list details[open] summary::after { content: "−"; }
-.faq-list details p { max-width: 68ch; padding: 0 48px 24px 0; margin: 0; color: var(--muted); }
+.faq-list details p { max-width: 68ch; padding: 0 48px 24px 0; margin: 0; color: var(--muted); overflow-wrap: anywhere; }
 .method-note { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(44px, 8vw, 100px); }
 .method-note h2 { max-width: 560px; }
 .method-note > div:last-child { max-width: 64ch; color: var(--muted); }

@@ -7,6 +7,7 @@ export const socialImages: Record<string, string> = {
   "/vs/gimp-vs-photoshop/": "photoshop-alternatives",
   "/vs/photopea-vs-photoshop/": "photoshop-alternatives",
   "/download/": "artcraft-download",
+  "/tutorials/stencilcraft-svg/": "artcraft-tutorials",
   "/tutorials/": "artcraft-tutorials",
   "/tutorials/photocraft-data-sets/": "artcraft-tutorials",
   "/tutorials/anicraft-vector-animation/": "artcraft-tutorials",

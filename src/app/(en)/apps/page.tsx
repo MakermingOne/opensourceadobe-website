@@ -53,7 +53,7 @@ export default function AppsPage() {
             </div>
           </div>
           <AppTable apps={apps} />
-          <p>The <a href="https://getartcraft.com/apps">official directory</a> lists seventeen apps. See our <Link href="/download/#additional-tools-heading">official downloads for the four additional apps</Link>.</p>
+          <p>The <a href="https://getartcraft.com/apps">official directory</a> lists eighteen apps. See our <Link href="/download/#additional-tools-heading">official downloads for the five additional apps</Link>.</p>
         </section>
         {directorySource ? <SourceList sources={[directorySource]} /> : null}
       </div>

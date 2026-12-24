@@ -65,7 +65,7 @@ export default function GitHubPage() {
         <div className="section-heading"><p className="section-number">01</p><div><h2 id="repos-heading">Repositories by app</h2><p>Official source repositories, with LICENSE-MIT, LICENSE-APACHE and NOTICE checked individually. Release publication dates below are in UTC.</p></div></div>
         <div className="table-scroll guide-table-wrap" tabIndex={0} role="region" aria-label="Scroll the Crafting Apps repository table">
           <table className="guide-table">
-            <caption>The {apps.length} Crafting Apps: repositories, platforms and release snapshot</caption>
+            <caption>The {apps.length} apps with installation guides: repositories, platforms and release snapshot</caption>
             <thead><tr><th>App</th><th>Closest workflow</th><th>License</th><th>Platforms</th><th>Latest release</th><th>Repository</th></tr></thead>
             <tbody>
               {repos.map((repo) => (
@@ -81,6 +81,7 @@ export default function GitHubPage() {
             </tbody>
           </table>
         </div>
+        <p>For stencil design, see the <a href="https://github.com/storytold/stencilcraft">StencilCraft repository</a> and <Link href="/tutorials/stencilcraft-svg/">the SVG export tutorial</Link>. The <Link href="/download/#additional-tools-heading">additional downloads</Link> include the other four apps outside this table.</p>
       </section>
 
       <section className="content-section" aria-labelledby="licenses-heading">

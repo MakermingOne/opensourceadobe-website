@@ -52,7 +52,8 @@ describe("site URL contract", () => {
     expect(publishedRoutes).toContain("/artcraft/photocraft-how-to-use/");
     expect(publishedRoutes).not.toContain("/learn/ai-history-1955/");
     expect(publishedRoutes).toContain("/tutorials/solidcraft-parametric-enclosure/");
-    expect(publishedRoutes).toHaveLength(112);
+    expect(publishedRoutes).toContain("/tutorials/stencilcraft-svg/");
+    expect(publishedRoutes).toHaveLength(120);
   });
 
   it("redirects the www host to the canonical host with an exact 301", () => {

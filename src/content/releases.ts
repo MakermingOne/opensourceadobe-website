@@ -1,7 +1,7 @@
 // Baseline checked October 15; subsequent app-specific refreshes are dated below.
 // This is an editorial snapshot, not a runtime API.
 export const releaseCheckedAt = "2026-10-15";
-const releaseCheckDates: Record<string, string> = {"filmcraft": "2026-12-16", "vectorcraft": "2026-12-23", "photocraft": "2026-12-16", "lightcraft": "2026-12-16", "pdfcraft": "2026-12-16", "effectcraft": "2026-12-16", "designcraft": "2026-12-16", "figcraft": "2026-12-16", "wordcraft": "2026-12-16", "soundcraft": "2026-12-16", "deckcraft": "2026-12-16", "cadcraft": "2026-12-16", "gridcraft": "2026-12-16", "craft-launcher": "2026-12-16"};
+const releaseCheckDates: Record<string, string> = {"filmcraft": "2026-12-16", "vectorcraft": "2026-12-23", "photocraft": "2026-12-16", "lightcraft": "2026-12-16", "pdfcraft": "2026-12-16", "effectcraft": "2026-12-24", "designcraft": "2026-12-24", "figcraft": "2026-12-24", "wordcraft": "2026-12-24", "soundcraft": "2026-12-16", "deckcraft": "2026-12-16", "cadcraft": "2026-12-24", "gridcraft": "2026-12-16", "craft-launcher": "2026-12-24"};
 export function releaseCheckedOn(slug: string) {
   return releases.some((release) => release.slug === slug) ? releaseCheckDates[slug] ?? releaseCheckedAt : "Not verified";
 }
@@ -38,27 +38,27 @@ export const releases = [
   },
   {
     "slug": "effectcraft",
-    "version": "0.26.0",
-    "publishedAt": "2026-11-29T09:09:26Z",
-    "url": "https://github.com/storytold/effectcraft/releases/tag/v0.26.0"
+    "version": "0.27.0",
+    "publishedAt": "2026-12-20T14:17:33Z",
+    "url": "https://github.com/storytold/effectcraft/releases/tag/v0.27.0"
   },
   {
     "slug": "designcraft",
-    "version": "0.22.0",
-    "publishedAt": "2026-11-28T21:18:29Z",
-    "url": "https://github.com/storytold/designcraft/releases/tag/v0.22.0"
+    "version": "0.23.0",
+    "publishedAt": "2026-12-20T02:06:11Z",
+    "url": "https://github.com/storytold/designcraft/releases/tag/v0.23.0"
   },
   {
     "slug": "figcraft",
-    "version": "0.20.0",
-    "publishedAt": "2026-12-06T15:13:54Z",
-    "url": "https://github.com/storytold/figcraft/releases/tag/v0.20.0"
+    "version": "0.21.0",
+    "publishedAt": "2026-12-16T13:18:18Z",
+    "url": "https://github.com/storytold/figcraft/releases/tag/v0.21.0"
   },
   {
     "slug": "wordcraft",
-    "version": "0.21.0",
-    "publishedAt": "2026-12-09T14:37:43Z",
-    "url": "https://github.com/storytold/wordcraft/releases/tag/v0.21.0"
+    "version": "0.22.0",
+    "publishedAt": "2026-12-23T18:06:07Z",
+    "url": "https://github.com/storytold/wordcraft/releases/tag/v0.22.0"
   },
   {
     "slug": "soundcraft",
@@ -74,9 +74,9 @@ export const releases = [
   },
   {
     "slug": "cadcraft",
-    "version": "0.21.0",
-    "publishedAt": "2026-11-28T21:31:59Z",
-    "url": "https://github.com/storytold/cadcraft/releases/tag/v0.21.0"
+    "version": "0.22.1",
+    "publishedAt": "2026-12-17T08:05:23Z",
+    "url": "https://github.com/storytold/cadcraft/releases/tag/v0.22.1"
   },
   {
     "slug": "gridcraft",
@@ -86,15 +86,24 @@ export const releases = [
   },
   {
     "slug": "craft-launcher",
-    "version": "0.21.0",
-    "publishedAt": "2026-12-14T20:22:40Z",
-    "url": "https://github.com/storytold/craft-launcher/releases/tag/v0.21.0"
+    "version": "0.21.2",
+    "publishedAt": "2026-12-23T23:12:31Z",
+    "url": "https://github.com/storytold/craft-launcher/releases/tag/v0.21.2"
   }
 ] as const;
 export const releasesBySlug = new Map<string, (typeof releases)[number]>(releases.map((release) => [release.slug, release]));
 
 // Official tools with checked releases and product pages; local full guides are not published yet.
 export const additionalOfficialReleases = [
+  {
+    "slug": "stencilcraft",
+    "version": "0.1.1",
+    "publishedAt": "2026-12-23T23:05:24Z",
+    "url": "https://github.com/storytold/stencilcraft/releases/tag/v0.1.1",
+    "name": "StencilCraft",
+    "checkedAt": "2026-12-24",
+    "officialPage": "https://getartcraft.com/apps/stencilcraft"
+  },
   {
     "slug": "materialcraft",
     "version": "0.5.0",
@@ -106,11 +115,11 @@ export const additionalOfficialReleases = [
   },
   {
     "slug": "texturecraft",
-    "version": "0.7.3",
-    "publishedAt": "2026-12-10T03:14:50Z",
-    "url": "https://github.com/storytold/texturecraft/releases/tag/v0.7.3",
+    "version": "0.7.4",
+    "publishedAt": "2026-12-18T00:28:13Z",
+    "url": "https://github.com/storytold/texturecraft/releases/tag/v0.7.4",
     "name": "TextureCraft",
-    "checkedAt": "2026-12-16",
+    "checkedAt": "2026-12-24",
     "officialPage": "https://getartcraft.com/apps/texturecraft"
   },
   {

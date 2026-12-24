@@ -1,0 +1,19 @@
+.track {
+  display: block;
+  max-width: 30rem;
+  margin-block: 1rem;
+  cursor: pointer;
+}
+
+.track svg {
+  display: block;
+  width: 100%;
+  margin-top: .5rem;
+  border: 1px solid var(--line-strong);
+}
+
+.track input:checked + svg path { transform: translateX(254px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .track path { transition: transform 400ms ease; }
+}

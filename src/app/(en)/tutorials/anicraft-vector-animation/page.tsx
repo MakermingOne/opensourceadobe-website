@@ -3,6 +3,7 @@ import { PageUpdated } from "@/components/page-updated";
 import { SourceList } from "@/components/source-list";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "../solidcraft-parametric-enclosure/tutorial.module.css";
+import preview from "./arrow.module.css";
 
 const path = "/tutorials/anicraft-vector-animation/";
 export const metadata = pageMetadata({
@@ -34,6 +35,33 @@ export default function Lesson() {
         <section className="content-section">
           <h2>3. Check the loop outside the editor</h2>
           <p>AniCraft 0.3.0 adds animated PNG and WebP export. Save the project first, then open the exported animation in a browser. For a return trip, add a third key at frame 23 with the starting position and tween the second interval. Watch the join for a pause caused by repeating the starting pose.</p>
+        </section>
+        <section className="content-section">
+          <h2>4. Make the arrow interactive on a web page</h2>
+          <p>A looping image plays on its own. To give the reader control, use an inline SVG for the arrow and a checkbox for its two positions. This example runs in the browser, separately from the AniCraft export.</p>
+          <label className={preview.track}>
+            <input type="checkbox" /> Move the arrow to the right
+            <svg viewBox="0 0 300 48" aria-hidden="true">
+              <path fill="currentColor" d="M6 19h18v-9l16 14-16 14v-9H6z" />
+            </svg>
+          </label>
+          <p>Click the label or tab to the checkbox and press Space. Toggle it again halfway through the move to reverse direction. Change 400ms to 800ms in the example to double the travel time.</p>
+          <details>
+            <summary>Copy the HTML and CSS for the interactive arrow</summary>
+            <pre><code>{`<label class="track">
+  <input type="checkbox"> Move the arrow to the right
+  <svg viewBox="0 0 300 48" aria-hidden="true">
+    <path fill="currentColor" d="M6 19h18v-9l16 14-16 14v-9H6z" />
+  </svg>
+</label>
+<style>
+  .track svg { display: block; width: 100%; max-width: 30rem; }
+  .track input:checked + svg path { transform: translateX(254px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .track path { transition: transform 400ms ease; }
+  }
+</style>`}</code></pre>
+          </details>
         </section>
       </div>
       <SourceList sources={[

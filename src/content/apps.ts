@@ -250,6 +250,7 @@ const appInput: AppRecord[] = [
       "Document writing and formatting with a ribbon interface and live Styles gallery",
       "Track changes, comments and document comparison",
       "Tables of contents, footnotes, citations and bibliographies",
+      "Opening embedded files and saving a separate copy in WordCraft 0.22.0",
       "Reading and writing .docx, with .odt, .rtf, .html, .md, .txt and PDF export",
     ],
     limitations: [
@@ -257,7 +258,7 @@ const appInput: AppRecord[] = [
       ...sharedBeyondAdobeNotes,
     ],
     unknowns: ["Compatibility with .docx files and Word document interchange fidelity"],
-    sourceIds: ["artcraft-apps", "wordcraft-official", "wordcraft-repository", "wordcraft-sections-docs-oct28", "wordcraft-user-installer-docs-oct26"],
+    sourceIds: ["artcraft-apps", "wordcraft-official", "wordcraft-repository", "wordcraft-citations", "wordcraft-defaults", "wordcraft-sections-docs-oct28", "wordcraft-user-installer-docs-oct26"],
     lastVerified: "2026-10-12",
   },
   {
