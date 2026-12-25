@@ -30,6 +30,21 @@ function track(event, extra = {}) {
   } catch {
     /* Analytics must never interrupt the form. */
   }
+  try {
+    if (allowed() && window.pvuv) {
+      const props = { ...extra };
+      delete props.event_callback;
+      delete props.event_timeout;
+      if (props.value !== undefined && props.revenue === undefined) {
+        props.revenue = props.value;
+        delete props.value;
+      }
+      if (props.currency === undefined) props.currency = 'USD';
+      window.pvuv('event', event, props);
+    }
+  } catch {
+    /* PVUV reporting must never interrupt the form either. */
+  }
 }
 function leaving(event) {
   return new Promise((resolve) => {

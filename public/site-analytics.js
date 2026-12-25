@@ -168,12 +168,12 @@
       if(link.pathname==='/partners/pricing/')name='partner_price_click';
       if(link.pathname==='/partners/terms/')name='partner_terms_click';
     }
-    if(name)window.gtag('event',name);
+    if(name){window.gtag('event',name);try{if(window.pvuv)window.pvuv('event',name);}catch(e){}}
   },true);
   start();
   if(enabled && window.self===window.top && window.gtag){
-    if(location.pathname==='/partners/pricing/')window.gtag('event','partner_pricing_view');
-    if(location.pathname==='/partners/terms/')window.gtag('event','partner_terms_view');
+    if(location.pathname==='/partners/pricing/'){window.gtag('event','partner_pricing_view');try{if(window.pvuv)window.pvuv('event','partner_pricing_view');}catch(e){}}
+    if(location.pathname==='/partners/terms/'){window.gtag('event','partner_terms_view');try{if(window.pvuv)window.pvuv('event','partner_terms_view');}catch(e){}}
   }
   window.dispatchEvent(new Event('site-privacy-change'));
 })();
