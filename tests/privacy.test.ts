@@ -114,3 +114,45 @@ it('permits only named partner events and drops submitted values and status frag
   expect(sent).toHaveLength(6);
   expect(sent.join(' ')).not.toMatch(/private|secret|unknown|ep\.email/);
 });
+
+it('waits for the filtered PVUV SDK and checks consent again when it becomes ready', async () => {
+  for (const optOut of [false, true]) {
+    const b = browser();
+    const events: string[] = [];
+    const ready = b.window.sitePrivacy.withPVUV((send: (s: string) => void) => send('sponsor_checkout'));
+    (b.scripts.find(s => s.src === '/pvuv-privacy.js')?.onload as () => void)();
+    expect(events).toEqual([]);
+    if (optOut) b.window.sitePrivacy.set('rejected');
+    b.window.pvuv = (s: string) => events.push(s);
+    (b.scripts.find(s => String(s.src).includes('pvuv.ai'))?.onload as () => void)();
+    await ready;
+    expect(events).toEqual(optOut ? [] : ['sponsor_checkout']);
+  }
+});
+
+it('keeps only USD sponsorship revenue on PVUV purchase events, for fetch and beacon', async () => {
+  const b = browser();
+  const sent: string[] = [];
+  const url = 'https://in.pvuv.ai/in';
+  b.window.location = { pathname: '/partners/status/' };
+  b.window.fetch = async (_url: string, options: RequestInit) => {
+    expect(options.referrerPolicy).toBe('no-referrer');
+    sent.push(String(options.body));
+  };
+  runInNewContext(readFileSync('public/pvuv-privacy.js', 'utf8'), b.context);
+  const purchase = { s: 'XZ339XbH', e: 'purchase', u: 'https://opensourceadobe.com/partners/status/?q=secret#key',
+    p: { currency: 'USD', revenue: 9.9, email: 'private@example.com', transaction_id: 'secret' } };
+  await b.window.fetch(url, { body: JSON.stringify([purchase, { ...purchase, e: 'sponsor_checkout' },
+    { ...purchase, p: { ...purchase.p, currency: 'GBP' } }, { ...purchase, p: { ...purchase.p, revenue: 990 } }]) });
+  b.context.navigator.sendBeacon(url, JSON.stringify(purchase));
+  b.window.location.pathname = '/partners/';
+  b.context.navigator.sendBeacon(url, JSON.stringify(purchase));
+  b.window.sitePrivacy.set('rejected');
+  b.context.navigator.sendBeacon(url, JSON.stringify(purchase));
+  expect(sent).toHaveLength(3);
+  const props = { revenue: 9.9, currency: 'USD' };
+  expect(JSON.parse(sent[0]).map((e: {p?: unknown}) => e.p)).toEqual([props, undefined, undefined, undefined]);
+  expect(JSON.parse(sent[1]).p).toEqual(props);
+  expect(JSON.parse(sent[2]).p).toBeUndefined();
+  expect(sent.join('')).not.toMatch(/secret|key|email|private|transaction_id/);
+});

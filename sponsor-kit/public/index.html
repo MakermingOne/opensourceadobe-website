@@ -51,14 +51,13 @@
               <legend>01 <b>Choose a submission</b></legend>
               <div class="choices">
                 <label class="choice"
-                  ><input type="radio" name="kind" value="editorial" checked /><strong>Editorial</strong
-                  ><em>Free</em
-                  ><small>Suggest a tool for review. Publication is not guaranteed.</small></label
-                >
-                <label class="choice"
-                  ><input type="radio" name="kind" value="sponsored" /><strong>Sponsored</strong
+                  ><input type="radio" name="kind" value="sponsored" checked /><strong>Sponsored placement</strong
                   ><em id="price"></em><small id="offer"></small
                 ></label>
+                <label class="choice"
+                  ><input type="radio" name="kind" value="editorial" /><strong>Editorial suggestion</strong
+                  ><em>Free</em
+                  ><small>Considered selectively as editorial availability allows. No guarantee of a reply, timeline or publication.</small></label>
               </div>
             </fieldset>
             <fieldset>
@@ -120,13 +119,13 @@
             <p id="pending" hidden>
               Payment invitations are on hold. Submit now to be considered when a spot opens.
             </p>
-            <button id="send">Submit for review →</button>
+            <button id="send">Request a placement →</button>
             <p class="muted" id="notice" role="status"></p>
           </form>
           <aside>
             <div class="eyebrow" id="preview-title">Submission preview</div>
             <div class="card">
-              <div class="badge" id="badge">Editorial suggestion</div>
+              <div class="badge" id="badge">Sponsored</div>
               <h2 id="preview-name">Your tool</h2>
               <p id="preview-copy">A short description of what your tool helps people do.</p>
               <div class="bar">

@@ -101,10 +101,22 @@
   };
   let pvuvFilterReady = false;
   let pvuvStarted = false;
+  let resolvePVUV;
+  const pvuvReady = new Promise(resolve => { resolvePVUV = resolve; });
+  // The form can render before either of the two async scripts has loaded.
+  const withPVUV = async (send) => {
+    if (!enabled || window.self !== window.top) return;
+    try {
+      await pvuvReady;
+      if (enabled && window.self === window.top && typeof window.pvuv === 'function') {
+        await send(window.pvuv);
+      }
+    } catch { /* Analytics must not block navigation or checkout. */ }
+  };
   const startPVUV = () => {
     if (!enabled || !pvuvFilterReady || pvuvStarted) return;
     pvuvStarted = true;
-    script('https://www.pvuv.ai/f.js', { 'data-site': 'XZ339XbH', 'data-api': 'https://in.pvuv.ai', 'data-downloads': 'off' });
+    script('https://www.pvuv.ai/f.js', { 'data-site': 'XZ339XbH', 'data-api': 'https://in.pvuv.ai', 'data-downloads': 'off' }).onload = () => resolvePVUV();
   };
   const start = () => {
     if (started || !enabled) return;
@@ -126,6 +138,7 @@
   window.sitePrivacy = {
     get: () => enabled ? 'accepted' : 'rejected',
     pageView,
+    withPVUV,
     set: (next) => {
       if (!['accepted', 'rejected'].includes(next)) return;
       const wasEnabled = enabled;
@@ -154,9 +167,13 @@
       }
     },
   };
+  const partnerEvent = (name) => {
+    void withPVUV(pvuv => pvuv('event', name));
+    if (window.gtag) window.gtag('event', name);
+  };
   // Fixed labels only. Ignore external destinations, form values and private status links.
   if (document.addEventListener) document.addEventListener('click', (e) => {
-    if(!enabled || window.self !== window.top || !window.gtag) return;
+    if(!enabled || window.self !== window.top) return;
     const link=e.target.closest && e.target.closest('a[href]');
     if(!link)return;
     const here=location.pathname;
@@ -168,12 +185,12 @@
       if(link.pathname==='/partners/pricing/')name='partner_price_click';
       if(link.pathname==='/partners/terms/')name='partner_terms_click';
     }
-    if(name){window.gtag('event',name);try{if(window.pvuv)window.pvuv('event',name);}catch(e){}}
+    if(name)partnerEvent(name);
   },true);
   start();
-  if(enabled && window.self===window.top && window.gtag){
-    if(location.pathname==='/partners/pricing/'){window.gtag('event','partner_pricing_view');try{if(window.pvuv)window.pvuv('event','partner_pricing_view');}catch(e){}}
-    if(location.pathname==='/partners/terms/'){window.gtag('event','partner_terms_view');try{if(window.pvuv)window.pvuv('event','partner_terms_view');}catch(e){}}
+  if(enabled && window.self===window.top){
+    if(location.pathname==='/partners/pricing/')partnerEvent('partner_pricing_view');
+    if(location.pathname==='/partners/terms/')partnerEvent('partner_terms_view');
   }
   window.dispatchEvent(new Event('site-privacy-change'));
 })();

@@ -13,38 +13,48 @@ const flash = (e) => {
   by('message').scrollIntoView({ block: 'center' });
 };
 let site;
-function allowed() {
+function analyticsEnabled() {
   return (
     !site?.sandbox &&
     !site?.simulation &&
     window.sitePrivacy?.get() === 'accepted' &&
-    window.self === window.top &&
+    window.self === window.top
+  );
+}
+function allowed() {
+  return (
+    analyticsEnabled() &&
     !!window.gtag &&
     !window._gaUserPrefs?.ioo?.() &&
     !document.getElementById('__gaOptOutExtension')
   );
 }
-function track(event, extra = {}) {
+function trackGA(event, extra = {}) {
   try {
     if (allowed()) window.gtag('event', event, extra);
   } catch {
     /* Analytics must never interrupt the form. */
   }
+}
+async function withPVUV(send) {
   try {
-    if (allowed() && window.pvuv) {
-      const props = { ...extra };
-      delete props.event_callback;
-      delete props.event_timeout;
-      if (props.value !== undefined && props.revenue === undefined) {
-        props.revenue = props.value;
-        delete props.value;
-      }
-      if (props.currency === undefined) props.currency = 'USD';
-      window.pvuv('event', event, props);
-    }
+    if (analyticsEnabled()) await window.sitePrivacy.withPVUV?.(send);
   } catch {
-    /* PVUV reporting must never interrupt the form either. */
+    /* A missing or blocked analytics script must never interrupt checkout. */
   }
+}
+function track(event, extra = {}) {
+  trackGA(event, extra);
+  // Only fixed event names go to PVUV. Redirect callbacks are GA-only.
+  void withPVUV((pvuv) => pvuv('event', event));
+}
+function reportPVUVPurchase() {
+  // Claim a separate, verified receipt only after the SDK has loaded.
+  void withPVUV(async (pvuv) => {
+    const receipt = await api('receipt', { analytics: true, destination: 'pvuv' });
+    if (analyticsEnabled() && receipt.amount === site.price && receipt.currency === site.currency)
+      pvuv('event', 'purchase', { revenue: receipt.amount / 100, currency: receipt.currency });
+  });
 }
 function leaving(event) {
   return new Promise((resolve) => {
@@ -130,7 +140,7 @@ function application() {
   by('submit').setAttribute('aria-current', 'page');
   const form = by('form'),
     f = form.elements;
-  by('intro').textContent = site.description;
+  by('intro').textContent = site.description + ' Request a sponsored placement for a defined display period and private performance reporting.';
   by('price').textContent = money(site.price);
   by('offer').textContent =
     'One payment for ' + site.days + ' days. Pay after approval. No auto-renewal.';
@@ -156,11 +166,13 @@ function application() {
         ' hours to pay. Your card runs for ' +
         site.days +
         ' days after payment is confirmed. Views and clicks are reported, not guaranteed.'
-      : 'We check how your tool fits our guides. Editorial suggestions are free and never affect paid placements.';
-    by('send').textContent = sponsor ? 'Request a placement →' : 'Submit for review →';
+      : 'Editorial suggestions are considered selectively, subject to relevance and editorial availability. We may not be able to respond to every submission. Publication and review timelines are not guaranteed.';
+    by('send').textContent = sponsor ? 'Request a placement →' : 'Send editorial suggestion →';
   }
   track('partner_form_view');
-  if (new URLSearchParams(location.search).get('kind') === 'sponsored') {
+  const requestedKind = new URLSearchParams(location.search).get('kind');
+  if (requestedKind === 'editorial') f.kind.value = 'editorial';
+  if (requestedKind === 'sponsored') {
     f.kind.value = 'sponsored';
     track('sponsor_selected');
   }
@@ -233,7 +245,10 @@ const labels = {
 };
 function detail(parent, row, privateView) {
   const el = node(parent, 'article');
-  node(el, 'div', labels[row.status] + ' · ' + row.category + ' · ' + row.kind, 'badge');
+  const statusLabel = !privateView && row.kind === 'editorial' && row.status === 'review'
+    ? 'Suggestion received'
+    : labels[row.status];
+  node(el, 'div', statusLabel + ' · ' + row.category + ' · ' + row.kind, 'badge');
   node(el, 'h2', row.name);
   node(el, 'p', row.tagline);
   const a = node(el, 'a', row.url + ' ↗');
@@ -271,6 +286,8 @@ async function status() {
     box = by('status-body');
   box.replaceChildren();
   const buttons = detail(box, row, false);
+  if (row.kind === 'editorial')
+    node(box, 'p', 'Editorial suggestions are considered selectively, subject to relevance and editorial availability. We may not be able to respond to every submission. Publication and review timelines are not guaranteed.');
   if (
     ['review', 'approved', 'checkout', 'live', 'declined', 'expired', 'reversed', 'editorial'].includes(
       row.status,
@@ -299,10 +316,11 @@ async function status() {
         else location.assign(result.url);
       });
   }
+  if (row.status === 'live') reportPVUVPurchase();
   if (row.status === 'live' && allowed()) {
     const receipt = await api('receipt', { analytics: true }).catch(() => ({}));
     if (receipt.transaction)
-      track('purchase', {
+      trackGA('purchase', {
         transaction_id: receipt.transaction,
         currency: 'USD',
         value: receipt.amount / 100,

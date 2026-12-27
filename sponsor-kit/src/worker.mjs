@@ -400,19 +400,21 @@ async function router(request, env, simulate) {
   requireThat(row, 404, 'Application not found.');
   if (path === 'api/receipt') {
     if (env.MODE !== 'prod' || row.status !== 'live' || input.analytics !== true) return json({});
-    if (gaEnabled(env) && (await one(db, 'SELECT 1 FROM ga_checkout WHERE app=?', row.id)))
+    const pvuv = input.destination === 'pvuv';
+    if (!pvuv && gaEnabled(env) && (await one(db, 'SELECT 1 FROM ga_checkout WHERE app=?', row.id)))
       return json({});
+    // A queued or delivered GA purchase must never consume PVUV's independent claim.
     const claimed = await run(
       db,
-      `INSERT OR IGNORE INTO purchases
+      `INSERT OR IGNORE INTO ${pvuv ? 'pvuv_purchases' : 'purchases'} (app,reported)
       SELECT a.id,? FROM applications a JOIN events e ON a.id=e.app AND a.order_id=e.order_id
       WHERE a.id=? AND a.status='live' AND e.kind='order.completed'`,
       now,
       row.id,
     );
-    return json(
-      claimed.meta.changes ? { transaction: await hash('sponsor|' + row.id), amount: row.price } : {},
-    );
+    if (!claimed.meta.changes) return json({});
+    if (pvuv) return json({ amount: row.price, currency: row.currency });
+    return json({ transaction: await hash('sponsor|' + row.id), amount: row.price });
   }
   if (path === 'api/status') {
     delete row.checkout_url;

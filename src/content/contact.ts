@@ -14,7 +14,7 @@ Source code and license (if applicable):
 Documentation or demo URL:
 What makes it different?
 
-Request (editorial listing / sponsored placement / other):
+Request (sponsored placement / editorial suggestion / other):
 Proposed placement, timing and budget (if applicable):
 Anything else we should know?`;
 

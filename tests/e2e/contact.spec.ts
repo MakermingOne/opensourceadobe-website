@@ -5,6 +5,9 @@ for (const width of [320, 390, 1280]) test(`contact email template and layout at
  await page.setViewportSize({width,height:900});
  await page.goto('/contact/', {waitUntil:'domcontentloaded'});
  await expect(page.getByRole('heading', {name:'Business & partnerships',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Request a sponsored placement →',exact:true})).toHaveAttribute('href','https://opensourceadobe.com/partners/?kind=sponsored');
+ await expect(page.getByRole('link',{name:'Suggest a tool online →',exact:true})).toHaveAttribute('href','https://opensourceadobe.com/partners/?kind=editorial');
+ await expect(page.getByText('Editorial suggestions are considered selectively', {exact:false})).toContainText('Publication and review timelines are not guaranteed.');
  await page.getByText('View the submission template',{exact:true}).click();
  await expect(page.locator('.contact-template pre')).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

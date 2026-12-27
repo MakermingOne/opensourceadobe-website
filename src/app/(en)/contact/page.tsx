@@ -21,29 +21,30 @@ export default function ContactPage() {
       <header className="page-intro">
         <Eyebrow>Contact · tools & partnerships</Eyebrow>
         <h1>Let’s talk.<br /><span>Tools, ideas and better guides.</span></h1>
-        <p className="lede">Building a creative tool our readers should know about? Submit it for consideration or get in touch about a partnership.</p>
+        <p className="lede">Building a creative tool our readers should know about? Explore sponsored placements or get in touch about a partnership.</p>
         <p className="updated">Last updated: <PageUpdated path="/contact/" /></p>
       </header>
       <section className="contact-block" aria-labelledby="business-heading">
         <p className="section-number">01</p>
         <div>
           <h2 id="business-heading">Business & partnerships</h2>
-          <p>For sponsorships, sponsored placements and partnerships relevant to creative software, open-source tools and Adobe alternatives.</p>
-          <ContactEmailLink type="business" href={contactLinks.business} className="button">{siteConfig.businessEmail}</ContactEmailLink>
+          <p>Reach readers exploring creative software and Adobe alternatives through clearly labeled sponsored placements. One payment covers 30 days, with recorded views and clicks available to sponsors.</p>
+          <a href="https://opensourceadobe.com/partners/?kind=sponsored" className="button">Request a sponsored placement →</a>
+          <div className="partner-links"><a href="https://opensourceadobe.com/partners/pricing/">View sponsorship pricing</a><ContactEmailLink type="business" href={contactLinks.business}>{siteConfig.businessEmail}</ContactEmailLink></div>
         </div>
       </section>
       <section className="contact-block" aria-labelledby="submission-heading">
         <p className="section-number">02</p>
         <div>
-          <h2 id="submission-heading">Submit your tool</h2>
+          <h2 id="submission-heading">Editorial suggestions</h2>
           <p>Tell us what your tool does, who it helps and how readers can try it. Include current pricing and a documentation or demo link.</p>
-          <div className="partner-links"><a href="https://opensourceadobe.com/partners/">Submit your tool online →</a><a href="https://opensourceadobe.com/partners/pricing/">View sponsorship pricing</a></div>
-          <ContactEmailLink type="tool_submission" href={contactLinks.submission} className="button">Submit a tool by email →</ContactEmailLink>
+          <p>Editorial suggestions are considered selectively, subject to relevance and editorial availability. We may not be able to respond to every submission. Publication and review timelines are not guaranteed.</p>
+          <div className="partner-links"><a href="https://opensourceadobe.com/partners/?kind=editorial">Suggest a tool online →</a><ContactEmailLink type="tool_submission" href={contactLinks.submission}>Submit a tool by email →</ContactEmailLink></div>
           <details className="contact-template">
             <summary>View the submission template</summary>
             <pre>{toolSubmissionTemplate}</pre>
           </details>
-          <p>Submissions are reviewed for relevance and do not guarantee a listing. Sponsored placements are clearly labeled and do not determine editorial verdicts.</p>
+          <p>Sponsored placements are clearly labeled and do not determine editorial verdicts.</p>
         </div>
       </section>
       <section className="contact-block" aria-labelledby="support-heading">

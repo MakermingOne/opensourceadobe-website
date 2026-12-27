@@ -19,6 +19,12 @@
         }
         result.u = cleanUrl(event.u);
         result.r = cleanUrl(event.r);
+        // Only the confirmed sponsorship amount can leave the private status page.
+        if (event.s === "XZ339XbH" && event.e === "purchase" &&
+            window.location?.pathname === "/partners/status/" &&
+            event.p?.revenue === 9.9 && event.p.currency === "USD") {
+          result.p = { revenue: event.p.revenue, currency: event.p.currency };
+        }
         // Discard free-text properties, click labels, errors and campaign values.
         if (event.e === "outbound_click" && !(window.location && window.location.pathname && window.location.pathname.startsWith("/partners/"))) result.p = { href: cleanUrl(event.p && event.p.href) };
         if (event.ft) result.ft = { r: cleanUrl(event.ft.r) };

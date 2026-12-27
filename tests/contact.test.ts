@@ -13,5 +13,5 @@ it('keeps website support and commercial submissions on their domain addresses',
   expect(url.searchParams.get('body')).toBeTruthy();
  }
  expect(new URL(contactLinks.submission).searchParams.get('body')).toBe(toolSubmissionTemplate);
- for(const field of ['Website URL:', 'Pricing and free plan:', 'Documentation or demo URL:', 'Request (editorial listing / sponsored placement / other):']) expect(toolSubmissionTemplate).toContain(field);
+ for(const field of ['Website URL:', 'Pricing and free plan:', 'Documentation or demo URL:', 'Request (sponsored placement / editorial suggestion / other):']) expect(toolSubmissionTemplate).toContain(field);
 });

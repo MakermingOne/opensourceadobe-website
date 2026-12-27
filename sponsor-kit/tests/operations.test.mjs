@@ -141,7 +141,17 @@ test('real UI pages inject analytics once, use no-store and contain no account s
     assert.ok(html.includes('href="/partners/?kind=sponsored">Sponsor a tool</a>'));
     assert.match(response.headers.get('content-security-policy'), /font-src 'self'/);
     assert.ok(!html.includes(env.LINK_SECRET) && !html.includes(env.OWNER));
-    if (path === 'pricing/') assert.match(html, /\$9\.90 USD/);
+    if (path === 'pricing/') {
+      assert.match(html, /\$9\.90 USD/);
+      assert.ok(html.indexOf('Sponsored placement ·') < html.indexOf('Editorial suggestion · Free'));
+      assert.match(html, /We may not be able to respond to every submission/);
+      assert.match(html, /href="\/partners\/\?kind=editorial"/);
+    }
+    if (path === '') {
+      assert.match(html, /value="sponsored" checked/);
+      assert.doesNotMatch(html, /value="editorial" checked/);
+      assert.match(html, /No guarantee of a reply, timeline or publication/);
+    }
     if (path === 'terms/') assert.match(html, /Cancellations and refunds/);
   }
 });
@@ -191,4 +201,29 @@ test('only verified live sponsor payments can be sent, retries share a transacti
   assert.doesNotMatch(JSON.stringify(sent), /example.net|test-order|Editor|dummy/);
   assert.ok(!(await lookup()));
   assert.deepEqual(await receipt(), {});
+  const pvuv = async () =>
+    (await post('receipt', { analytics: true, destination: 'pvuv' }, { 'x-application-key': token })).json();
+  assert.deepEqual(await pvuv(), { amount: 990, currency: 'USD' });
+  assert.deepEqual(await pvuv(), {});
+  assert.deepEqual(await receipt(), {});
+});
+
+test('a PVUV claim requires an authorized, confirmed live sale and cannot consume the GA receipt', async (t) => {
+  const { env, apply, post } = setup(t);
+  const { id, token } = await (await apply()).json();
+  const headers = { 'x-application-key': token };
+  const pvuv = async (analytics = true) =>
+    (await post('receipt', { analytics, destination: 'pvuv' }, headers)).json();
+  assert.equal((await post('receipt', { analytics: true, destination: 'pvuv' })).status, 403);
+  assert.deepEqual(await pvuv(), {});
+  await run(env.DB, "UPDATE applications SET status='live',ends=unixepoch()+600,order_id='paid' WHERE id=?", id);
+  await run(env.DB, "INSERT INTO events VALUES('order.completed','ev',?,'wrong-order',unixepoch())", id);
+  assert.deepEqual(await pvuv(), {});
+  await run(env.DB, "INSERT INTO events VALUES('order.completed','matched',?,'paid',unixepoch())", id);
+  assert.deepEqual(await pvuv(false), {});
+  const claims = await Promise.all([pvuv(), pvuv()]);
+  assert.deepEqual(claims.filter(r => r.amount), [{ amount: 990, currency: 'USD' }]);
+  const ga = await (await post('receipt', { analytics: true }, headers)).json();
+  assert.match(ga.transaction, /^[a-f0-9]{64}$/);
+  assert.deepEqual(await pvuv(), {});
 });
