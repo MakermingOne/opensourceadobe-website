@@ -7,7 +7,12 @@ import type { Locale } from '@/i18n/config';
 
 declare global {
   interface Window {
-    sitePrivacy?: { get: () => string; set: (choice: string) => void; pageView: () => void };
+    sitePrivacy?: {
+      get: () => string;
+      set: (choice: string) => void;
+      pageView: () => void;
+      withPVUV?: (send: (pvuv: (action: "event", name: string) => void) => void) => Promise<void>;
+    };
   }
 }
 const labels: Record<Locale, [string, string, string, string, string]> = {

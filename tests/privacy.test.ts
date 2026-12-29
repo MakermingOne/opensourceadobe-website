@@ -156,3 +156,14 @@ it('keeps only USD sponsorship revenue on PVUV purchase events, for fetch and be
   expect(JSON.parse(sent[2]).p).toBeUndefined();
   expect(sent.join('')).not.toMatch(/secret|key|email|private|transaction_id/);
 });
+
+it('keeps only the tutorial action and fixed entry point in GA event data', async () => {
+  const { window, sent } = browser();
+  const endpoint = 'https://www.google-analytics.com/g/collect?tid=G-KRT8VCTFXX';
+  for (const event of ['tutorial_prompt_copy', 'tutorial_stl_check', 'tutorial_source_download', 'tutorial_unknown']) {
+    await window.fetch(endpoint + '&en=' + event + '&ep.entry_point=claude_3d_builds&ep.file_name=secret.stl&ep.prompt=secret&epn.width=14.7');
+  }
+  expect(sent).toHaveLength(3);
+  expect(sent.join(' ')).not.toMatch(/secret|unknown|14.7/);
+  expect(sent.every(hit => hit.includes('ep.entry_point=claude_3d_builds'))).toBe(true);
+});

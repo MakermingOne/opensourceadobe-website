@@ -84,6 +84,7 @@ export default function TutorialsPage() {
         <section className="content-section new-lessons" aria-labelledby="new-lessons">
           <h2 id="new-lessons">New walkthroughs</h2>
           <div className="tutorial-grid">
+            <article className="tutorial-card"><h3><Link href="/tutorials/claude-3d-builds/">Claude 3D Builds for 3D printing</Link></h3><p>Size a case, copy a custom prompt and check your STL against a SolidCraft reference.</p></article>
             <article className="tutorial-card"><h3><Link href="/tutorials/stencilcraft-svg/">Your first stencil in StencilCraft</Link></h3><p>Check 33 paths in a botanical design and export an SVG without connecting a cutter.</p></article>
             <article className="tutorial-card"><h3><Link href="/tutorials/photocraft-data-sets/">PhotoCraft data sets</Link></h3><p>Make two cards from one layered design. Change the headline and show a badge on just one card using a two-row CSV.</p></article>
             <article className="tutorial-card"><h3><Link href="/tutorials/anicraft-vector-animation/">AniCraft vector animation</Link></h3><p>Move a shape across twelve frames, export a loop and try an interactive SVG arrow.</p></article>

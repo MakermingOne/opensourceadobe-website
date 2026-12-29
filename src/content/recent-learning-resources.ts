@@ -21,6 +21,16 @@ function video(input: VideoInput): LearningResource {
 
 export const recentLearningResources: LearningResource[] = [
  {
+  id: 'claude-3d-builds', app: 'SolidCraft', tool: 'SolidCraft', kind: 'article',
+  title: 'Check a Claude 3D Builds case against a SolidCraft reference', author: 'OpenSourceAdobe',
+  url: '/tutorials/claude-3d-builds/', publishedAt: '2026-12-29',
+  format: 'text', source: 'OpenSourceAdobe', tier: 'tutorial', official: false,
+  topics: ['Getting started', '2D & 3D'], systems: ['Web'], language: 'English',
+  summary: 'Set dimensions, copy a prompt for an open-top case and check your STL in the browser.',
+  versionNote: 'The 72 mm reference files are SolidCraft exports. The Claude steps follow Anthropic’s beta guide.',
+  keyTakeaway: 'Measure the opening separately from the outside dimensions.',
+ },
+ {
   id: 'solidcraft-enclosure', app: 'SolidCraft', tool: 'SolidCraft', kind: 'article',
   title: 'Resize a parametric enclosure in SolidCraft', author: 'OpenSourceAdobe',
   url: '/tutorials/solidcraft-parametric-enclosure/', publishedAt: '2026-11-29',

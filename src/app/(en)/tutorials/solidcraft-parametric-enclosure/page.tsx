@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageUpdated } from "@/components/page-updated";
@@ -70,6 +71,7 @@ export default function SolidCraftEnclosure() {
           <p>Run the export on the saved 72 mm design. STEP carries the solid into another CAD tool. STL supplies a triangle mesh for a slicer. Keep the .sc file for the next parameter change.</p>
           <pre><code>{'./solidcraft-cli run enclosure-72.sc --out enclosure-72.step --out enclosure-72.stl\n./solidcraft-cli eval enclosure-72.step'}</code></pre>
           <p>The reopened STEP should contain one solid with a volume of 13,536 mm³. When importing the STL into a slicer, use millimetres and check the 72 × 40 mm footprint before scaling. You can compare your output with the tested <a href="/examples/solidcraft/enclosure-72.step" download>STEP</a> and <a href="/examples/solidcraft/enclosure-72.stl" download>STL</a>.</p>
+          <p>Want to compare the same design with an AI model? Use the <Link href="/tutorials/claude-3d-builds/">Claude 3D Builds prompt and STL checker</Link> to measure the outside of either export in your browser.</p>
         </section>
       </div>
 

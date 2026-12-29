@@ -45,7 +45,7 @@
       const params = new URLSearchParams(base.search);
       for (const [key, value] of new URLSearchParams(line)) params.set(key, value);
       safe(params);
-      if (!partnerEvents.has(params.get('en')) && !['page_view', 'contact_email_click', 'tutorial_source_download', 'editorial_selected', 'sponsor_selected', 'sponsor_applied', 'editorial_applied', 'sponsor_checkout', 'sponsor_redirect', 'sponsor_failed', 'purchase', 'scroll', 'user_engagement'].includes(params.get('en'))) continue;
+      if (!partnerEvents.has(params.get('en')) && !['page_view', 'contact_email_click', 'tutorial_source_download', 'tutorial_prompt_copy', 'tutorial_stl_check', 'editorial_selected', 'sponsor_selected', 'sponsor_applied', 'editorial_applied', 'sponsor_checkout', 'sponsor_redirect', 'sponsor_failed', 'purchase', 'scroll', 'user_engagement'].includes(params.get('en'))) continue;
       if (params.get('en') === 'purchase' && !params.has('ep.transaction_id')) continue;
       if (params.get('en') === 'page_view') {
         const path = params.get('dl');

@@ -53,7 +53,8 @@ describe("site URL contract", () => {
     expect(publishedRoutes).not.toContain("/learn/ai-history-1955/");
     expect(publishedRoutes).toContain("/tutorials/solidcraft-parametric-enclosure/");
     expect(publishedRoutes).toContain("/tutorials/stencilcraft-svg/");
-    expect(publishedRoutes).toHaveLength(120);
+    expect(publishedRoutes).toContain("/tutorials/claude-3d-builds/");
+    expect(publishedRoutes).toHaveLength(121);
   });
 
   it("redirects the www host to the canonical host with an exact 301", () => {
