@@ -63,8 +63,10 @@ export default function Lesson() {
 </style>`}</code></pre>
           </details>
         </section>
+        <section className="content-section"><h2>5. Export a video with ffmpeg</h2><p>MP4 and WebM need a separately installed ffmpeg. Run <code>ffmpeg -encoders</code> and check <code>libx264</code> for MP4, plus <code>aac</code> when the animation has sound. WebM needs <code>libvpx-vp9</code>, plus <code>libopus</code> with sound. A successful <code>ffmpeg -version</code> check does not verify those encoders.</p><p>Quit and reopen AniCraft after installing. An app opened from the Dock or desktop may see a different PATH from Terminal. If necessary, set ANICRAFT_FFMPEG to the full executable path in the environment used to launch AniCraft. Host ffmpeg access from Flatpak remains unverified.</p><p><a href="https://craft.wiki/apps/anicraft/troubleshooting/#video-export-fails-mp4--webm">Follow the setup steps for your system</a>. Export a short silent animation first, then add your own sound and check the result in another player.</p></section>
       </div>
       <SourceList sources={[
+  { id: "anicraft-ffmpeg", title: "AniCraft video export and encoder setup", type: "official-page", url: "https://craft.wiki/apps/anicraft/troubleshooting/", accessedAt: "2026-12-30" },
   {
     "id": "anicraft-vector-animation0",
     "title": "AniCraft keyframes and classic tweens",

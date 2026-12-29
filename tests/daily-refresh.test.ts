@@ -26,8 +26,8 @@ describe("October 15 morning source refresh", () => {
     expect(ids).toEqual(expect.arrayContaining(["launcher-041", "pdfcraft-080", "pdfcraft-current-limits", "community-android-ports", "community-pdfcraft-printing", "pdfcraft-web-printing"]));
   });
   it("keeps current packages aligned with the current verified release", () => {
-    expect(officialDownloads.photocraft.version).toBe("0.24.6");
-    expect(officialDownloads.photocraft.packages.every((item) => item.filename.includes("0.24.6"))).toBe(true);
+    expect(officialDownloads.photocraft.version).toBe("0.25.0");
+    expect(officialDownloads.photocraft.packages.every((item) => item.filename.includes("0.25.0"))).toBe(true);
     expect(officialDownloads.pdfcraft.version).toBe("0.23.2");
   });
   it("uses published version documentation instead of the stale web-printing claim", () => {

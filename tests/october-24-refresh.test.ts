@@ -38,7 +38,7 @@ it('connects current packages to exact official releases without rewriting histo
   }
   expect(entries.some(e => e.sourceUrl === release.url && e.eventPublishedAt === release.publishedAt)).toBe(true);
   const updated = ['figcraft', 'cadcraft', 'designcraft', 'effectcraft', 'wordcraft', 'craft-launcher'];
-  expect(releaseCheckedOn(release.slug)).toBe(updated.includes(release.slug) ? '2026-12-24' : release.slug === 'vectorcraft' ? '2026-12-23' : '2026-12-16');
+  expect(releaseCheckedOn(release.slug)).toBe(['photocraft','lightcraft','deckcraft','craft-launcher'].includes(release.slug) ? '2026-12-30' : updated.includes(release.slug) ? '2026-12-24' : release.slug === 'vectorcraft' ? '2026-12-23' : '2026-12-16');
   if (release.slug === 'craft-launcher') continue;
   const download = officialDownloads[release.slug as DownloadSlug];
   expect(download.version).toBe(release.version);

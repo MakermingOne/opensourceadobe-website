@@ -1,16 +1,16 @@
 // Baseline checked October 15; subsequent app-specific refreshes are dated below.
 // This is an editorial snapshot, not a runtime API.
 export const releaseCheckedAt = "2026-10-15";
-const releaseCheckDates: Record<string, string> = {"filmcraft": "2026-12-16", "vectorcraft": "2026-12-23", "photocraft": "2026-12-16", "lightcraft": "2026-12-16", "pdfcraft": "2026-12-16", "effectcraft": "2026-12-24", "designcraft": "2026-12-24", "figcraft": "2026-12-24", "wordcraft": "2026-12-24", "soundcraft": "2026-12-16", "deckcraft": "2026-12-16", "cadcraft": "2026-12-24", "gridcraft": "2026-12-16", "craft-launcher": "2026-12-24"};
+const releaseCheckDates: Record<string, string> = {"filmcraft": "2026-12-16", "vectorcraft": "2026-12-23", "photocraft": "2026-12-30", "lightcraft": "2026-12-30", "pdfcraft": "2026-12-16", "effectcraft": "2026-12-24", "designcraft": "2026-12-24", "figcraft": "2026-12-24", "wordcraft": "2026-12-24", "soundcraft": "2026-12-16", "deckcraft": "2026-12-30", "cadcraft": "2026-12-24", "gridcraft": "2026-12-16", "craft-launcher": "2026-12-30"};
 export function releaseCheckedOn(slug: string) {
   return releases.some((release) => release.slug === slug) ? releaseCheckDates[slug] ?? releaseCheckedAt : "Not verified";
 }
 export const releases = [
   {
     "slug": "photocraft",
-    "version": "0.24.6",
-    "publishedAt": "2026-12-10T22:33:27Z",
-    "url": "https://github.com/storytold/photocraft/releases/tag/v0.24.6"
+    "version": "0.25.0",
+    "publishedAt": "2026-12-28T19:49:04Z",
+    "url": "https://github.com/storytold/photocraft/releases/tag/v0.25.0"
   },
   {
     "slug": "vectorcraft",
@@ -26,9 +26,9 @@ export const releases = [
   },
   {
     "slug": "lightcraft",
-    "version": "0.23.0",
-    "publishedAt": "2026-12-13T22:58:14Z",
-    "url": "https://github.com/storytold/lightcraft/releases/tag/v0.23.0"
+    "version": "0.24.0",
+    "publishedAt": "2026-12-25T01:25:28Z",
+    "url": "https://github.com/storytold/lightcraft/releases/tag/v0.24.0"
   },
   {
     "slug": "pdfcraft",
@@ -68,9 +68,9 @@ export const releases = [
   },
   {
     "slug": "deckcraft",
-    "version": "0.20.0",
-    "publishedAt": "2026-11-28T20:55:59Z",
-    "url": "https://github.com/storytold/deckcraft/releases/tag/v0.20.0"
+    "version": "0.21.0",
+    "publishedAt": "2026-12-26T05:49:07Z",
+    "url": "https://github.com/storytold/deckcraft/releases/tag/v0.21.0"
   },
   {
     "slug": "cadcraft",
@@ -86,9 +86,9 @@ export const releases = [
   },
   {
     "slug": "craft-launcher",
-    "version": "0.21.2",
-    "publishedAt": "2026-12-23T23:12:31Z",
-    "url": "https://github.com/storytold/craft-launcher/releases/tag/v0.21.2"
+    "version": "0.21.3",
+    "publishedAt": "2026-12-25T22:15:01Z",
+    "url": "https://github.com/storytold/craft-launcher/releases/tag/v0.21.3"
   }
 ] as const;
 export const releasesBySlug = new Map<string, (typeof releases)[number]>(releases.map((release) => [release.slug, release]));

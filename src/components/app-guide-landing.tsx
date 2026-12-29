@@ -1,3 +1,4 @@
+import { TaskGuideLinks } from "@/components/task-guide-links";
 import { ProductQuickFacts } from "@/components/product-quick-facts";
 import { comparedProduct } from "@/lib/workflow-labels";
 import type { DownloadSlug } from "@/content/downloads";
@@ -160,6 +161,7 @@ export function AppGuideLanding({ app, guide, sources }: { app: AppRecord; guide
           </div>
         </section>
 
+        <TaskGuideLinks slug={app.slug} />
         <ReleaseNote slug={app.slug} />
         <LatestUpdates appSlug={app.slug} />
         <SourceList sources={sources} />

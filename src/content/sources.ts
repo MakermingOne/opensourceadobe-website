@@ -11,6 +11,153 @@ export const aniCraftBeginnerGuide: SourceRecord = {
 };
 
 const sourceInput: SourceRecord[] = [
+{
+  "id": "soundcraft-task-guides",
+  "type": "official-page",
+  "title": "SoundCraft task guides",
+  "url": "https://craft.wiki/apps/soundcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "filmcraft-task-guides",
+  "type": "official-page",
+  "title": "FilmCraft task guides",
+  "url": "https://craft.wiki/apps/filmcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "photocraft-task-guides",
+  "type": "official-page",
+  "title": "PhotoCraft task guides",
+  "url": "https://craft.wiki/apps/photocraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "wordcraft-task-guides",
+  "type": "official-page",
+  "title": "WordCraft task guides",
+  "url": "https://craft.wiki/apps/wordcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "gridcraft-task-guides",
+  "type": "official-page",
+  "title": "GridCraft task guides",
+  "url": "https://craft.wiki/apps/gridcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "designcraft-task-guides",
+  "type": "official-page",
+  "title": "DesignCraft task guides",
+  "url": "https://craft.wiki/apps/designcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "anicraft-task-guides",
+  "type": "official-page",
+  "title": "AniCraft task guides",
+  "url": "https://craft.wiki/apps/anicraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "lightcraft-task-guides",
+  "type": "official-page",
+  "title": "LightCraft task guides",
+  "url": "https://craft.wiki/apps/lightcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "effectcraft-task-guides",
+  "type": "official-page",
+  "title": "EffectCraft task guides",
+  "url": "https://craft.wiki/apps/effectcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "figcraft-task-guides",
+  "type": "official-page",
+  "title": "FigCraft task guides",
+  "url": "https://craft.wiki/apps/figcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "pdfcraft-task-guides",
+  "type": "official-page",
+  "title": "PdfCraft task guides",
+  "url": "https://craft.wiki/apps/pdfcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "fontcraft-task-guides",
+  "type": "official-page",
+  "title": "FontCraft task guides",
+  "url": "https://craft.wiki/apps/fontcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "texturecraft-task-guides",
+  "type": "official-page",
+  "title": "TextureCraft task guides",
+  "url": "https://craft.wiki/apps/texturecraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "materialcraft-task-guides",
+  "type": "official-page",
+  "title": "MaterialCraft task guides",
+  "url": "https://craft.wiki/apps/materialcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "stencilcraft-task-guides",
+  "type": "official-page",
+  "title": "StencilCraft task guides",
+  "url": "https://craft.wiki/apps/stencilcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "loopcraft-task-guides",
+  "type": "official-page",
+  "title": "LoopCraft task guides",
+  "url": "https://craft.wiki/apps/loopcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "deckcraft-task-guides",
+  "type": "official-page",
+  "title": "DeckCraft task guides",
+  "url": "https://craft.wiki/apps/deckcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "craft-anything-task-guides",
+  "type": "official-page",
+  "title": "Craft Anything task guides",
+  "url": "https://craft.wiki/apps/craft-anything/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "cadcraft-task-guides",
+  "type": "official-page",
+  "title": "CADCraft task guides",
+  "url": "https://craft.wiki/apps/cadcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "boxcraft-task-guides",
+  "type": "official-page",
+  "title": "BoxCraft task guides",
+  "url": "https://craft.wiki/apps/boxcraft/workflows/",
+  "accessedAt": "2026-12-30"
+},
+{
+  "id": "lightcraft-catalog-0240",
+  "type": "official-repository",
+  "title": "LightCraft 0.24.0 catalog upgrade and rollback",
+  "url": "https://github.com/storytold/lightcraft/blob/v0.24.0/docs/catalog-persistence.md",
+  "accessedAt": "2026-12-30"
+},
   aniCraftBeginnerGuide,
   {
     id: "wordcraft-citations", type: "official-page",

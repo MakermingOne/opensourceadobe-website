@@ -8,7 +8,15 @@ import { pageUpdatedAt } from "@/content/page-dates";
 
 describe("dated development journal", () => {
   it("preserves the daily archive through December 16 and groups subsequent events by Beijing date", () => {
-    expect(latestUpdateDate).toBe("2026-12-24");
+    expect(latestUpdateDate).toBe("2026-12-30");
+    const weekly = updatesForApp().filter(entry => entry.publishedDate === "2026-12-30");
+    expect(weekly.filter(entry => entry.kind === "Official release")).toHaveLength(4);
+    expect(new Set(weekly.map(entry => entry.sourceUrl)).size).toBe(weekly.length);
+    for (const entry of weekly) {
+      expect(entry.checkedDate).toBe("2026-12-30");
+      expect(entry.sourceUrl).not.toContain("/releases/tag/nightly");
+      expect(new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(new Date(entry.eventPublishedAt!))).toBe(entry.date);
+    }
     const batch = updatesForApp().filter(entry => entry.publishedDate === "2026-12-24");
     const releases = batch.filter(entry => entry.kind === "Official release");
     expect(new Set(releases.map(entry => entry.sourceUrl)).size).toBe(12);

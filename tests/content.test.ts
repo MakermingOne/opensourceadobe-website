@@ -61,7 +61,7 @@ describe("app content contract", () => {
     ).toEqual([
       { slug: "vectorcraft", status: "in-development", version: "0.27.0" },
       { slug: "filmcraft", status: "in-development", version: "0.21.1" },
-      { slug: "lightcraft", status: "in-development", version: "0.23.0" },
+      { slug: "lightcraft", status: "in-development", version: "0.24.0" },
     ]);
   });
 

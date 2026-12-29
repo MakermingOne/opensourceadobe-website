@@ -2,27 +2,27 @@
 // Do not construct filenames for packages that have not been checked.
 export const officialDownloads = {
   "photocraft": {
-    "version": "0.24.6",
-    "publishedAt": "2026-12-10T22:33:27Z",
-    "checkedAt": "2026-12-16",
+    "version": "0.25.0",
+    "publishedAt": "2026-12-28T19:49:04Z",
+    "checkedAt": "2026-12-30",
     "packages": [
       {
         "platform": "Windows x64",
         "description": "MSI installer · 64-bit Intel / AMD PCs",
-        "filename": "photocraft-0.24.6-windows-x64.msi",
-        "sizeBytes": 171552768
+        "filename": "photocraft-0.25.0-windows-x64.msi",
+        "sizeBytes": 212623360
       },
       {
         "platform": "macOS",
         "description": "Universal DMG · Apple silicon and Intel Macs",
-        "filename": "photocraft-0.24.6-macos-universal.dmg",
-        "sizeBytes": 412383061
+        "filename": "photocraft-0.25.0-macos-universal.dmg",
+        "sizeBytes": 509764308
       },
       {
         "platform": "Linux x86_64",
         "description": "AppImage · 64-bit Intel / AMD systems",
-        "filename": "photocraft-0.24.6-linux-x86_64.AppImage",
-        "sizeBytes": 194345464
+        "filename": "photocraft-0.25.0-linux-x86_64.AppImage",
+        "sizeBytes": 239184376
       }
     ]
   },
@@ -77,27 +77,27 @@ export const officialDownloads = {
     ]
   },
   "lightcraft": {
-    "version": "0.23.0",
-    "publishedAt": "2026-12-13T22:58:14Z",
-    "checkedAt": "2026-12-16",
+    "version": "0.24.0",
+    "publishedAt": "2026-12-25T01:25:28Z",
+    "checkedAt": "2026-12-30",
     "packages": [
       {
         "platform": "Windows x64",
         "description": "MSI installer · 64-bit Intel / AMD PCs",
-        "filename": "lightcraft-0.23.0-windows-x64.msi",
-        "sizeBytes": 127336448
+        "filename": "lightcraft-0.24.0-windows-x64.msi",
+        "sizeBytes": 137617408
       },
       {
         "platform": "macOS",
         "description": "Universal DMG · Apple silicon and Intel Macs",
-        "filename": "lightcraft-0.23.0-macos-universal.dmg",
-        "sizeBytes": 330857924
+        "filename": "lightcraft-0.24.0-macos-universal.dmg",
+        "sizeBytes": 359401701
       },
       {
         "platform": "Linux x86_64",
         "description": "AppImage · 64-bit Intel / AMD systems",
-        "filename": "lightcraft-0.23.0-linux-x86_64.AppImage",
-        "sizeBytes": 150104568
+        "filename": "lightcraft-0.24.0-linux-x86_64.AppImage",
+        "sizeBytes": 162404856
       }
     ]
   },
@@ -252,27 +252,27 @@ export const officialDownloads = {
     ]
   },
   "deckcraft": {
-    "version": "0.20.0",
-    "publishedAt": "2026-11-28T20:55:59Z",
-    "checkedAt": "2026-12-16",
+    "version": "0.21.0",
+    "publishedAt": "2026-12-26T05:49:07Z",
+    "checkedAt": "2026-12-30",
     "packages": [
       {
         "platform": "Windows x64",
         "description": "MSI installer · 64-bit Intel / AMD PCs",
-        "filename": "deckcraft-0.20.0-windows-x64.msi",
-        "sizeBytes": 87953408
+        "filename": "deckcraft-0.21.0-windows-x64.msi",
+        "sizeBytes": 105877504
       },
       {
         "platform": "macOS",
         "description": "Universal DMG · Apple silicon and Intel Macs",
-        "filename": "deckcraft-0.20.0-macos-universal.dmg",
-        "sizeBytes": 124264814
+        "filename": "deckcraft-0.21.0-macos-universal.dmg",
+        "sizeBytes": 276951864
       },
       {
         "platform": "Linux x86_64",
         "description": "AppImage · 64-bit Intel / AMD systems",
-        "filename": "deckcraft-0.20.0-linux-x86_64.AppImage",
-        "sizeBytes": 104925688
+        "filename": "deckcraft-0.21.0-linux-x86_64.AppImage",
+        "sizeBytes": 127711736
       }
     ]
   },

@@ -88,7 +88,7 @@ export default function DownloadPage() {
           </div>
         </section>
 
-        <aside className="safety-note"><h2>Before opening LightCraft 0.23.0</h2><p>Back up your library first. Older versions cannot open the updated library. The desktop backup excludes later edits, and the web app keeps no rollback copy. <a href="https://github.com/storytold/lightcraft/blob/v0.23.0/docs/catalog-persistence.md#going-back-to-an-older-version">Read the rollback instructions</a>.</p></aside>
+        <aside className="safety-note"><h2>Before opening LightCraft 0.24.0</h2><p>Quit LightCraft and back up the whole library, including prefs.json, first. Older versions cannot open the updated library. The desktop backup excludes later edits, and the web app keeps no rollback copy. <a href="https://github.com/storytold/lightcraft/blob/v0.24.0/docs/catalog-persistence.md#going-back-to-an-older-version">Read the rollback instructions</a>.</p></aside>
         <section className="content-section" aria-labelledby="additional-tools-heading">
           <h2 id="additional-tools-heading">Additional official tools</h2>
           <p>AniCraft is in early alpha. Version 0.3.0 adds animated PNG and WebP export. The official product page lists Web among its platforms. Read the <a href={aniCraftBeginnerGuide.url}>AniCraft beginner guide</a> for drawing and animation walkthroughs.</p>
@@ -99,7 +99,7 @@ export default function DownloadPage() {
           <p>November 5 check: TextureCraft 0.3.1 and MaterialCraft 0.1.1 have uploaded packages. MaterialCraft remains in development. Craft Anything’s later README clarifies that Clean room is not an operating-system sandbox and dependency installation runs code; <a href="https://github.com/storytold/craft-anything/pull/765" target="_blank" rel="noreferrer">read the official clarification</a>.</p>
         </section>
 
-          <p>ArtCraft Launcher {releasesBySlug.get("craft-launcher")?.version} is the current GitHub release. On Linux, 0.21.2 lets you switch an installed app between Flatpak and AppImage. Look for the Classic theme under Settings → Appearance → Themes. Version 0.12.0 notes document a Windows antivirus incident involving Update all; read the official notes before updating. See the release notes for current platform limits. Uploaded package metadata was checked December 24; no independent installation test was performed. <a href={releasesBySlug.get("craft-launcher")?.url} target="_blank" rel="noreferrer">Launcher release notes →</a></p>
+          <p>ArtCraft Launcher {releasesBySlug.get("craft-launcher")?.version} is the current GitHub release. On Linux, 0.21.2 lets you switch an installed app between Flatpak and AppImage. Look for the Classic theme under Settings → Appearance → Themes. Version 0.12.0 notes document a Windows antivirus incident involving Update all; read the official notes before updating. See the release notes for current platform limits. Uploaded package metadata was checked December 30; no independent installation test was performed. <a href={releasesBySlug.get("craft-launcher")?.url} target="_blank" rel="noreferrer">Launcher release notes →</a></p>
         <aside className="safety-note" aria-labelledby="download-safety-heading">
           <Eyebrow>Before installing</Eyebrow>
           <h2 id="download-safety-heading">{enPages.download.heading3}</h2>

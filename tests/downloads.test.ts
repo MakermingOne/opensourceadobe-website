@@ -16,7 +16,7 @@ describe("official keyword landing pages", () => {
         expect(item.filename).toContain(`${slug}-${record.version}-`);
         expect(officialAssetUrl(slug, item.filename)).toBe(`https://github.com/storytold/${slug}/releases/download/v${record.version}/${item.filename}`);
       }
-      expect(appsBySlug.get(slug)?.lastVerified).toBe(releaseCheckedOn(slug));
+      expect(appsBySlug.get(slug)!.lastVerified >= releaseCheckedOn(slug)).toBe(true);
       expect(sourcesById.get(`${slug}-official`)?.accessedAt).toBe(releaseCheckedOn(slug));
     });
   }

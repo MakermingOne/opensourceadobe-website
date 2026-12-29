@@ -1,3 +1,4 @@
+import { taskGuides } from "@/content/task-guides";
 import { PageUpdated } from "@/components/page-updated";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -120,6 +121,7 @@ export default function TutorialsPage() {
           </div>
         </section>
 
+        <section className="content-section" aria-labelledby="wiki-tasks-heading"><h2 id="wiki-tasks-heading">Choose a task in Craft Wiki</h2><p>Follow a focused guide for your installed version. BoxCraft and LoopCraft guides describe Developer Builds. FontCraft instructions are based on source documentation and were not run in the app.</p><div className="tutorial-grid">{taskGuides.map((g) => <article className="tutorial-card" key={g.slug}><h3><a href={g.url}>{g.name}</a></h3><p>{g.summary}</p></article>)}</div></section>
         <SourceList sources={tutorialSources} />
       </div>
     </>

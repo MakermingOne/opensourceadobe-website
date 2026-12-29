@@ -1,3 +1,4 @@
+import { taskGuides } from "./task-guides";
 import { appRecordSchema, type AppRecord } from "./types";
 import { releaseCheckedOn, releasesBySlug } from "./releases";
 
@@ -382,8 +383,8 @@ const appInput: AppRecord[] = [
 export const apps = appRecordSchema.array().length(13).parse(appInput.map((app) => ({
   ...app,
   version: releasesBySlug.get(app.slug)?.version ?? app.version,
-  lastVerified: releaseCheckedOn(app.slug),
-  sourceIds: [...app.sourceIds, `${app.slug}-release`, ...(app.slug === "photocraft" ? ["photocraft-gaps-0160"] : [])],
+  lastVerified: taskGuides.some((g) => g.slug === app.slug) ? "2026-12-30" : releaseCheckedOn(app.slug),
+  sourceIds: [...app.sourceIds, ...taskGuides.filter((g) => g.slug === app.slug).map((g) => `${g.slug}-task-guides`), ...(app.slug === "lightcraft" ? ["lightcraft-catalog-0240"] : []), `${app.slug}-release`, ...(app.slug === "photocraft" ? ["photocraft-gaps-0160"] : [])],
 })));
 export const publishedApps = apps.filter((app) => app.detailPublished);
 export const appsBySlug = new Map(apps.map((app) => [app.slug, app]));

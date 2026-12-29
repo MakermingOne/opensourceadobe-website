@@ -1,3 +1,4 @@
+import { TaskGuideLinks } from "@/components/task-guide-links";
 import { enPages } from "@/content/pages/en";
 import Link from "next/link";
 
@@ -232,6 +233,7 @@ export function PhotoCraftLanding({ app, sources }: { app: AppRecord; sources: S
           </div>
         </section>
 
+        <TaskGuideLinks slug={app.slug} />
         <ReleaseNote slug={app.slug} />
         <LatestUpdates appSlug={app.slug} />
         <SourceList sources={sources} />

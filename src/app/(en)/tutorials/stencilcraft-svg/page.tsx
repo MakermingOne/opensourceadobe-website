@@ -43,8 +43,10 @@ export default function StencilLesson() {
           <p>Choose Export SVG and name the file <code>botanical-proof.svg</code>. Open it in a browser and look for all six diamonds and the small gaps between petals. Then open it in a vector editor to compare dimensions in millimetres. Browser zoom can make a scaled drawing look correct.</p>
           <p>If the exported page hugs the flowers, check whether you used the artwork bounds or the whole board. Keep the editable project alongside the SVG so that you can change the operation later.</p>
         </section>
+        <section className="content-section"><h2>4. Check the kerf before cutting</h2><p>Deselect the artwork and enter your measured kerf width in millimetres in the Kerf field. Turn on Preview Kerf and zoom in on a small corner. Closed cut outlines expand by half the kerf on each side; holes shrink. A hole narrower than the kerf stays on its drawn line and can come out wider than intended. Open paths and engrave operations stay unchanged.</p><p>SVG and DXF exports include the offset. If the cutter software also compensates for tool width, turn one compensation off. Start with a small test piece and measure it before sending a whole sheet.</p><p><a href="https://craft.wiki/apps/stencilcraft/compensate-for-kerf/">Follow the kerf guide and export checks</a></p></section>
       </div>
       <SourceList sources={[
+        { id: "stencil-kerf", title: "Preview and export kerf compensation", type: "official-page", url: "https://craft.wiki/apps/stencilcraft/compensate-for-kerf/", accessedAt: "2026-12-30" },
         { id: "stencil-project", title: "Botanical example with board and path data", type: "official-repository", url: example, accessedAt: "2026-12-24" },
         { id: "stencil-guide", title: "StencilCraft first project", type: "official-page", url: "https://craft.wiki/apps/stencilcraft/getting-started/", accessedAt: "2026-12-24" },
         { id: "stencil-help", title: "Visibility and locking", type: "official-page", url: "https://craft.wiki/apps/stencilcraft/troubleshooting/", accessedAt: "2026-12-24" },
